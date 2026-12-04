@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   ISLANDS,
   ISLAND_ORDER,
@@ -12,6 +12,7 @@ import { initials, parseMatches, slugify } from "../football/parse";
 import { BASKET_LEAGUES, BASKET_NATIONAL, BASKET_SEASON, type BasketCategory } from "./data";
 import { parseBasketStandings, sortBasket } from "./parse";
 import Round from "../Round";
+import { downloadCardPng } from "../downloadCard";
 
 type Scope = "national" | Island;
 
@@ -29,6 +30,15 @@ const nationalTheme = {
   "--fb-cd": NATIONAL_THEME.dark,
   "--fb-on": NATIONAL_THEME.on,
 } as React.CSSProperties;
+
+/** Nom du fichier PNG : lettres minuscules, chiffres et tirets uniquement */
+const pngName = (...parts: string[]) =>
+  parts
+    .map((p) => slugify(p))
+    .join("-")
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "") || "classement";
 
 /* ---------- Briques d'affichage ---------- */
 
@@ -105,6 +115,27 @@ function BasketStandings({
     return autoSort ? sortBasket(r) : r;
   }, [text, autoSort]);
 
+  /* --- Téléchargement du classement en image PNG --- */
+  const cardRef = useRef<HTMLElement>(null);
+  const [saving, setSaving] = useState(false);
+
+  const handleDownload = async () => {
+    const node = cardRef.current;
+    if (!node || saving) return;
+    setSaving(true);
+
+    try {
+      await downloadCardPng(node, `${pngName(kicker, title)}.png`);
+    } catch (err) {
+      console.error("Téléchargement du classement impossible", err);
+      window.alert(
+        "Impossible de générer l'image pour le moment. Réessayez dans un instant."
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
   // les colonnes PM / PE / F ne s'affichent que si elles servent
   const showPoints = rows.some((r) => r.pf !== null || r.pa !== null);
   const showForfeits = rows.some((r) => r.forfeits > 0);
@@ -113,7 +144,7 @@ function BasketStandings({
   const legend = zones.filter((z) => z.label.trim() !== "");
 
   return (
-    <section className="fb-card">
+    <section className="fb-card" ref={cardRef}>
       <header className="fb-card-head">
         <div>
           <span className="fb-card-kicker">{kicker}</span>
@@ -122,6 +153,31 @@ function BasketStandings({
         <div className="bk-head-right">
           <Ball />
           {phase && <em>{phase}</em>}
+          {rows.length > 0 && (
+            <button
+              type="button"
+              className="fb-dl"
+              data-no-capture
+              onClick={handleDownload}
+              disabled={saving}
+              aria-label="Télécharger le classement en image PNG"
+              style={{
+                marginLeft: 10,
+                padding: "6px 12px",
+                fontSize: 13,
+                fontWeight: 600,
+                color: "inherit",
+                background: "transparent",
+                border: "1px solid currentColor",
+                borderRadius: 6,
+                cursor: saving ? "wait" : "pointer",
+                whiteSpace: "nowrap",
+                opacity: saving ? 0.6 : 1,
+              }}
+            >
+              {saving ? "Création…" : "📥 Télécharger"}
+            </button>
+          )}
         </div>
       </header>
 

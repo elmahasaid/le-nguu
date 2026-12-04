@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ISLANDS,
   ISLAND_ORDER,
@@ -23,6 +22,7 @@ import {
   sortStandings,
 } from "./parse";
 import Round from "../Round";
+import { downloadCardPng } from "../downloadCard";
 
 type Section = "championnat" | "coupes";
 type ChampScope = "national" | Island;
@@ -42,6 +42,15 @@ const nationalTheme = {
   "--fb-cd": NATIONAL_THEME.dark,
   "--fb-on": NATIONAL_THEME.on,
 } as React.CSSProperties;
+
+/** Nom du fichier PNG : lettres minuscules, chiffres et tirets uniquement */
+const pngName = (...parts: string[]) =>
+  parts
+    .map((p) => slugify(p))
+    .join("-")
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "") || "classement";
 
 /* ---------- Briques d'affichage ---------- */
 
@@ -101,6 +110,27 @@ function StandingsCard({
     return autoSort ? sortStandings(r) : r;
   }, [text, autoSort]);
 
+  /* --- Téléchargement du classement en image PNG --- */
+  const cardRef = useRef<HTMLElement>(null);
+  const [saving, setSaving] = useState(false);
+
+  const handleDownload = async () => {
+    const node = cardRef.current;
+    if (!node || saving) return;
+    setSaving(true);
+
+    try {
+      await downloadCardPng(node, `${pngName(kicker, title)}.png`);
+    } catch (err) {
+      console.error("Téléchargement du classement impossible", err);
+      window.alert(
+        "Impossible de générer l'image pour le moment. Réessayez dans un instant."
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const maxPlayed = Math.max(0, ...rows.map((r) => r.played));
   const anyLate = !!showLate && rows.some((r) => r.played < maxPlayed);
   const showGoals = rows.some((r) => r.gf !== null || r.ga !== null);
@@ -112,7 +142,7 @@ function StandingsCard({
     zones.find((z) => pos >= z.from && pos <= (z.to ?? z.from));
 
   return (
-    <section className="fb-card">
+    <section className="fb-card" ref={cardRef}>
       <header className="fb-card-head">
         <div className="fb-card-id">
           {logo && (
@@ -124,7 +154,42 @@ function StandingsCard({
             <h3>{title}</h3>
           </div>
         </div>
-        {phase && <em>{phase}</em>}
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "flex-end",
+            flexWrap: "wrap",
+            gap: 10,
+          }}
+        >
+          {phase && <em>{phase}</em>}
+          {rows.length > 0 && (
+            <button
+              type="button"
+              className="fb-dl"
+              data-no-capture
+              onClick={handleDownload}
+              disabled={saving}
+              aria-label="Télécharger le classement en image PNG"
+              style={{
+                padding: "6px 12px",
+                fontSize: 13,
+                fontWeight: 600,
+                color: "inherit",
+                background: "transparent",
+                border: "1px solid currentColor",
+                borderRadius: 6,
+                cursor: saving ? "wait" : "pointer",
+                whiteSpace: "nowrap",
+                opacity: saving ? 0.6 : 1,
+              }}
+            >
+              {saving ? "Création…" : "📥 Télécharger"}
+            </button>
+          )}
+        </div>
       </header>
 
       {rows.length === 0 ? (
