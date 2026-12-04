@@ -587,7 +587,7 @@ function Coupes() {
             </h3>
 
             <MatchList
-              text={REGIONAL_CUPS[island]}
+              text={REGIONAL_CUPS[island].matches}
               empty="Le tableau de cette coupe régionale sera publié bientôt."
             />
           </div>
