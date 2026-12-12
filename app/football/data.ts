@@ -112,65 +112,71 @@ export const LEAGUES: Record<Island, Division[]> = {
   ngazidja: [
     {
       label: "Division 1",
-      phase: "Classement J7",
-      updated: "6 décembre 2026",
+      phase: "Classement J8",
+      updated: "12 décembre 2026",
       table: `
-        Djabal FC          | 7 | 4 | 2 | 1 | - | - | 14 | +11
-        US Zilimadjou      | 7 | 4 | 1 | 2 | - | - | 13 | +4
-        FC Malé            | 7 | 3 | 3 | 1 | - | - | 12 | +3
-        Elan Club          | 6 | 3 | 2 | 1 | - | - | 11 | 0
-        Volcan Club        | 7 | 3 | 1 | 3 | - | - | 10 | -1
-        FC Hantsindzi      | 7 | 2 | 3 | 2 | - | - |  9 | +1
-        Amical Club        | 6 | 2 | 2 | 2 | - | - |  8 | +1
-        Angelus Club       | 7 | 2 | 2 | 3 | - | - |  8 | -2
-        Etoile des Comores | 7 | 2 | 2 | 3 | - | - |  8 | -3
-        Atomic Ngomé       | 7 | 1 | 3 | 3 | - | - |  6 | -2
-        FC Chouani         | 7 | 1 | 3 | 3 | - | - |  6 | -2
-        Fekandza Club      | 7 | 2 | 0 | 5 | - | - |  6 | -10
+        Djabal FC          | 8 | 5 | 2 | 1 | 16 | 3  | 17
+        US Zilimadjou      | 8 | 4 | 1 | 3 | 9  | 6  | 13
+        Elan Club          | 8 | 3 | 4 | 1 | 7  | 7  | 13
+        Volcan Club        | 8 | 4 | 0 | 4 | 7  | 8  | 12
+        FC Hantsindzi      | 8 | 3 | 3 | 2 | 12 | 8  | 12
+        FC Malé            | 8 | 3 | 3 | 2 | 11 | 11 | 12
+        Amical Club        | 8 | 2 | 4 | 2 | 10 | 9  | 10
+        Angelus Club       | 8 | 2 | 3 | 3 | 8  | 11 | 9
+        Atomic Ngomé       | 8 | 2 | 3 | 3 | 10 | 9  | 9
+        Etoile des Comores | 8 | 2 | 2 | 4 | 11 | 17 | 8
+        FC Chouani         | 7 | 1 | 3 | 3 | 5  | 7  | 6
+        Fekandza Club      | 7 | 2 | 0 | 5 | 5  | 15 | 6
       `,
       matches: `
-        7e journée | Sam. 05 déc. | Etoile des Comores | 0-3 | US Zilimadjou      | @Stade de Nioumadzaha
-        7e journée | Sam. 05 déc. | Angelus Club       | 0-2 | Djabal FC          | @Stade de Moindzaza
-        7e journée | Sam. 05 déc. | FC Hantsindzi      | 0-0 | Elan Club          | @Stade de Hantsindzi
-        7e journée | Dim. 06 déc. | Fekandza Club      | 2-1 | Amical Club        | @Stade de Madjeouéni
-        7e journée | Dim. 06 déc. | FC Malé            | 1-0 | FC Chouani         | @Stade de Malé
-        7e journée | Dim. 06 déc. | Volcan Club        | 1-1 | Atomic Ngomé       | @Stade de Moroni
-        6e journée | Sam. 21 nov. | US Zilimadjou      | 0-1 | Volcan Club        | @Stade de Moroni
-        6e journée | Sam. 21 nov. | Fekandza Club      | 1-2 | Etoile des Comores | @Stade de Madjeouéni
-        6e journée | Sam. 21 nov. | Amical Club        | 1-1 | Djabal FC          | @Stade de Chezani
-        6e journée | Sam. 21 nov. | FC Chouani         | 1-1 | Angelus Club       | @Stade de Nioumadzaha
-        6e journée | Sam. 21 nov. | FC Malé            | 3-3 | FC Hantsindzi      | @Stade de Malé
-        6e journée | Sam. 21 nov. | Atomic Ngomé       | 1-2 | Elan Club          | @Stade de Mitsamiouli
-        5e journée | Mer. 18 nov. | US Zilimadjou      | 1-0 | Atomic Ngomé       | @Stade de Moroni
-        5e journée | Mer. 18 nov. | Etoile des Comores | 0-1 | Volcan Club        | @Stade de Nioumadzaha
-        5e journée | Mer. 18 nov. | Djabal FC          | 6-0 | Fekandza Club      | @Stade d'Iconi
-        5e journée | Mer. 18 nov. | Angelus Club       | 0-2 | Amical Club        | @Stade de Moindzaza
-        5e journée | Mer. 18 nov. | FC Hantsindzi      | 1-0 | FC Chouani         | @Stade de Hantsindzi
-        5e journée | Mer. 18 nov. | Elan Club          | 1-4 | FC Malé            | @Stade de Mitsamiouli
-        4e journée | Sam. 14 nov. | FC Malé            | 1-1 | US Zilimadjou      | @Stade de Malé
-        4e journée | Sam. 14 nov. | Atomic Ngomé       | 2-3 | Etoile des Comores | @Stade de Mitsamiouli
-        4e journée | Sam. 14 nov. | Volcan Club        | 0-2 | Djabal FC          | @Stade de Moroni
-        4e journée | Sam. 14 nov. | Fekandza Club      | 2-1 | Angelus Club       | @Stade de Madjeouéni
-        4e journée | Sam. 14 nov. | Amical Club        | 1-1 | FC Hantsindzi      | @Stade de Chezani
-        4e journée | Sam. 14 nov. | FC Chouani         | 0-0 | Elan Club          | @Stade de Nioumadzaha
+        8e journée | Sam. 12 déc. | Djabal FC          | 2-1 | US Zilimadjou      | @Iconi 15h00
+        8e journée | Sam. 12 déc. | FC Hantsindzi      | 4-1 | Etoile des Comores | @Hantsindzi 15h00
+        8e journée | Sam. 12 déc. | Elan Club          | 1-1 | Angelus Club       | @Mitsoudjé 15h00
+        8e journée | Sam. 12 déc. | Atomic Ngomé       | 1-1 | Amical Club        | @Mitsamiouli 15h00
+        8e journée | Sam. 12 déc. | Volcan Club        | 3-0 | FC Malé            | @Moroni 15h00
+        8e journée | Dim. 13 déc. | FC Chouani         | -   | Fekandza Club      | @Moroni 15h00
+        7e journée | Sam. 05 déc. | Etoile des Comores | 0-3 | US Zilimadjou      | @Nioumadzaha
+        7e journée | Sam. 05 déc. | Angelus Club       | 0-2 | Djabal FC          | @Moindzaza
+        7e journée | Sam. 05 déc. | FC Hantsindzi      | 0-0 | Elan Club          | @Hantsindzi
+        7e journée | Dim. 06 déc. | Fekandza Club      | 2-1 | Amical Club        | @Madjeouéni
+        7e journée | Dim. 06 déc. | FC Malé            | 1-0 | FC Chouani         | @Malé
+        7e journée | Dim. 06 déc. | Volcan Club        | 1-1 | Atomic Ngomé       | @Moroni
+        6e journée | Sam. 21 nov. | US Zilimadjou      | 0-1 | Volcan Club        | @Moroni
+        6e journée | Sam. 21 nov. | Fekandza Club      | 1-2 | Etoile des Comores | @Madjeouéni
+        6e journée | Sam. 21 nov. | Amical Club        | 1-1 | Djabal FC          | @Chezani
+        6e journée | Sam. 21 nov. | FC Chouani         | 1-1 | Angelus Club       | @Nioumadzaha
+        6e journée | Sam. 21 nov. | FC Malé            | 3-3 | FC Hantsindzi      | @Malé
+        6e journée | Sam. 21 nov. | Atomic Ngomé       | 1-2 | Elan Club          | @Mitsamiouli
+        5e journée | Mer. 18 nov. | US Zilimadjou      | 1-0 | Atomic Ngomé       | @Moroni
+        5e journée | Mer. 18 nov. | Etoile des Comores | 0-1 | Volcan Club        | @Nioumadzaha
+        5e journée | Mer. 18 nov. | Djabal FC          | 6-0 | Fekandza Club      | @Iconi
+        5e journée | Mer. 18 nov. | Angelus Club       | 0-2 | Amical Club        | @Moindzaza
+        5e journée | Mer. 18 nov. | FC Hantsindzi      | 1-0 | FC Chouani         | @Hantsindzi
+        5e journée | Mer. 18 nov. | Elan Club          | 1-4 | FC Malé            | @Mitsamiouli
+        4e journée | Sam. 14 nov. | FC Malé            | 1-1 | US Zilimadjou      | @Malé
+        4e journée | Sam. 14 nov. | Atomic Ngomé       | 2-3 | Etoile des Comores | @Mitsamiouli
+        4e journée | Sam. 14 nov. | Volcan Club        | 0-2 | Djabal FC          | @Moroni
+        4e journée | Sam. 14 nov. | Fekandza Club      | 2-1 | Angelus Club       | @Madjeouéni
+        4e journée | Sam. 14 nov. | Amical Club        | 1-1 | FC Hantsindzi      | @Chezani
+        4e journée | Sam. 14 nov. | FC Chouani         | 0-0 | Elan Club          | @Nioumadzaha
         3e journée | Sam. 7 nov.  | US Zilimadjou      | 0-2 | FC Chouani
         3e journée | Sam. 7 nov.  | Etoile des Comores | 1-1 | FC Malé
         3e journée | Sam. 7 nov.  | Djabal FC          | 0-0 | Atomic Ngomé
         3e journée | Sam. 7 nov.  | Angelus Club       | 2-1 | Volcan Club
         3e journée | Sam. 7 nov.  | FC Hantsindzi      | 2-0 | Fekandza Club
         3e journée | Sam. 7 nov.  | Elan Club          | -   | Amical Club
-        2e journée | Sam. 31 oct. | Amical Club        | 0-1 | US Zilimadjou      | @Stade de Chezani
-        2e journée | Sam. 31 oct. | FC Malé            | 1-0 | Djabal FC          | @Stade de Malé
-        2e journée | Sam. 31 oct. | Atomic Ngomé       | 1-1 | Angelus Club       | @Stade de Mitsamiouli
-        2e journée | Sam. 31 oct. | Volcan Club        | 1-0 | FC Hantsindzi      | @Stade de Moroni
-        2e journée | Sam. 31 oct. | Fekandza Club      | 0-1 | Elan Club          | @Stade de Madjeouéni
-        2e journée | Dim. 1 nov.  | FC Chouani         | 2-2 | Etoile des Comores | @Stade de Moroni
-        1re journée | Dim. 25 oct. | US Zilimadjou      | 2-0 | Fekandza Club      | @Stade de Moroni
-        1re journée | Dim. 25 oct. | Etoile des Comores | 2-3 | Amical Club        | @Stade de Nioumadzaha
-        1re journée | Dim. 25 oct. | Djabal FC          | 2-0 | FC Chouani         | @Stade d'Iconi
-        1re journée | Dim. 25 oct. | Angelus Club       | 2-0 | FC Malé            | @Stade de Moindzaza
-        1re journée | Dim. 25 oct. | FC Hantsindzi      | 1-2 | Atomic Ngomé       | @Stade de Hantsindzi
-        1re journée | Dim. 25 oct. | Elan Club          | 1-0 | Volcan Club        | @Stade de Mitsamiouli
+        2e journée | Sam. 31 oct. | Amical Club        | 0-1 | US Zilimadjou      | @Chezani
+        2e journée | Sam. 31 oct. | FC Malé            | 1-0 | Djabal FC          | @Malé
+        2e journée | Sam. 31 oct. | Atomic Ngomé       | 1-1 | Angelus Club       | @Mitsamiouli
+        2e journée | Sam. 31 oct. | Volcan Club        | 1-0 | FC Hantsindzi      | @Moroni
+        2e journée | Sam. 31 oct. | Fekandza Club      | 0-1 | Elan Club          | @Madjeouéni
+        2e journée | Dim. 1 nov.  | FC Chouani         | 2-2 | Etoile des Comores | @Moroni
+        1re journée | Dim. 25 oct. | US Zilimadjou      | 2-0 | Fekandza Club      | @Moroni
+        1re journée | Dim. 25 oct. | Etoile des Comores | 2-3 | Amical Club        | @Nioumadzaha
+        1re journée | Dim. 25 oct. | Djabal FC          | 2-0 | FC Chouani         | @Iconi
+        1re journée | Dim. 25 oct. | Angelus Club       | 2-0 | FC Malé            | @Moindzaza
+        1re journée | Dim. 25 oct. | FC Hantsindzi      | 1-2 | Atomic Ngomé       | @Hantsindzi
+        1re journée | Dim. 25 oct. | Elan Club          | 1-0 | Volcan Club        | @Mitsamiouli
       `,
       zones: [
         { from: 1, type: "up", label: "Champion" },
@@ -180,29 +186,38 @@ export const LEAGUES: Record<Island, Division[]> = {
     },
     {
       label: "Division 2",
-      phase: "Classement J7",
-      updated: "06 décembre 2026",
+      phase: "Classement J8",
+      updated: "12 décembre 2026",
       table: `
-        US Mbeni            | 7 | 5 | 2 | 0 | - | - | 17 | +4
-        Alizé Fort          | 7 | 4 | 2 | 1 | - | - | 14 | +4
-        Petit Harlem        | 7 | 4 | 2 | 1 | - | - | 14 | +4
-        FC Mtsamdou         | 7 | 3 | 3 | 1 | - | - | 12 | 0
-        Ngaya Club          | 7 | 4 | 1 | 2 | - | - | 13 | -1
-        JACM                | 7 | 3 | 3 | 1 | - | - | 12 | +2
-        Enfants des Comores | 7 | 4 | 0 | 3 | - | - | 12 | 0
-        Avenir Club         | 7 | 3 | 1 | 3 | - | - | 10 | -1
-        AJSD Club           | 7 | 2 | 3 | 2 | - | - |  9 | 0
-        FC Mvoumbari        | 7 | 2 | 3 | 2 | - | - |  9 | 0
-        Twamaya Club        | 7 | 2 | 1 | 4 | - | - |  7 | -4
-        US Selea            | 7 | 2 | 1 | 4 | - | - |  7 | -4
-        Kaz Club            | 7 | 1 | 4 | 2 | - | - |  7 | -3
-        Asim Club           | 7 | 2 | 0 | 5 | - | - |  6 | -5
-        FC Mlaouni          | 7 | 1 | 2 | 4 | - | - |  5 | -4
-        Dynamo Club Chamlé  | 7 | 1 | 1 | 5 | - | - |  4 | -6
-        FC Mdjoiezi         | 7 | 0 | 3 | 4 | - | - |  3 | -5
-        Coin Nord           | 7 | 0 | 2 | 5 | - | - |  2 | -6
+        Alizé Fort          | 8 | 6 | 2 | 0 | 14 | 5  | 20
+        US Mbeni            | 8 | 5 | 2 | 1 | 13 | 6  | 17
+        Ngaya Club          | 8 | 5 | 1 | 2 | 14 | 7  | 16
+        Petit Harlem        | 7 | 4 | 2 | 1 | 14 | 6  | 14
+        FC Mvoumbari        | 8 | 4 | 2 | 2 | 11 | 8  | 14
+        AJSD Club           | 7 | 4 | 1 | 2 | 14 | 5  | 13
+        FC Mtsamdou         | 8 | 3 | 4 | 1 | 7  | 5  | 13
+        US Selea            | 8 | 3 | 2 | 3 | 9  | 12 | 11
+        Enfants des Comores | 8 | 3 | 2 | 3 | 10 | 10 | 11
+        Avenir Club         | 8 | 3 | 2 | 3 | 10 | 12 | 11
+        JACM                | 8 | 2 | 4 | 2 | 13 | 10 | 10
+        Kaz Club            | 8 | 2 | 4 | 2 | 9  | 11 | 10
+        Asim Club           | 8 | 3 | 0 | 5 | 12 | 16 | 9
+        FC Mlaouni          | 8 | 2 | 1 | 5 | 6  | 11 | 7
+        Dynamo Club Chamlé  | 8 | 2 | 1 | 5 | 5  | 12 | 7
+        Twamaya Club        | 8 | 2 | 1 | 5 | 6  | 14 | 7
+        FC Mdjoiezi         | 8 | 0 | 3 | 5 | 3  | 10 | 3
+        Coin Nord           | 8 | 0 | 2 | 6 | 4  | 14 | 2
       `,
       matches: `
+        9e journée | Sam. 12 déc. | US Selea            | - | FC Mlaouni          | @Nioumadzaha 15h00
+        9e journée | Dim. 13 déc. | Avenir Club         | - | Petit Harlem        | @Chindini 15h00
+        9e journée | Dim. 13 déc. | Twamaya Club        | - | Alizé Fort          | @Mvouni 15h00
+        9e journée | Dim. 13 déc. | Enfants des Comores | - | Kaz Club            | @Moindzaza 15h00
+        9e journée | Dim. 13 déc. | Coin Nord           | - | Dynamo Club Chamlé  | @Mitsamiouli 15h00
+        9e journée | Dim. 13 déc. | AJSD Club           | - | Ngaya Club          | @Gnambeni 15h00
+        9e journée | Dim. 13 déc. | FC Mtsamdou         | - | FC Mvoumbari        | @Mtsamdou 15h00
+        9e journée | Dim. 13 déc. | FC Mdjoiezi         | - | Asim Club           | @Nioumadzaha 15h00
+        9e journée | Dim. 13 déc. | US Mbeni            | - | JACM                | @Mbeni 15h00
         8e journée | Dim. 06 déc. | Kaz Club            | - | Twamaya Club        | @Nioumadzaha 15h00
         8e journée | Dim. 06 déc. | Coin Nord           | - | US Mbeni            | @Mitsamiouli 15h00
         8e journée | Dim. 06 déc. | Petit Harlem        | - | AJSD Club           | @Ourovéni 15h00
@@ -382,19 +397,21 @@ export const LEAGUES: Record<Island, Division[]> = {
   mwali: [
     {
       label: "Division 1",
-      phase: "Classement J6",
-      updated: "29 novembre 2026",
+      phase: "Classement J7",
+      updated: "12 décembre 2026",
       table: `
-        Étoile du Centre  | 5 | 3 | 2 | 0 | - | - | 11 | +7
-        Fomboni FC        | 6 | 3 | 2 | 1 | - | - | 11 | +2
-        Koukoulé FC       | 6 | 2 | 3 | 1 | - | - |  9 | +1
-        Ouragan Club      | 6 | 2 | 2 | 2 | - | - |  8 | 0
-        Belle Lumière     | 6 | 2 | 1 | 3 | - | - |  7 | -4
-        US Wanani         | 6 | 2 | 0 | 4 | - | - |  6 | -1
-        Nouvel Espoir     | 5 | 1 | 2 | 2 | - | - |  5 | -2
-        Mbatsé Club       | 6 | 0 | 4 | 2 | - | - |  4 | -3
+        Étoile du Centre  | 6 | 3 | 3 | 0 | 12 | 5  | 12
+        Fomboni FC        | 6 | 3 | 2 | 1 | 6  | 4  | 11
+        Koukoulé FC       | 7 | 2 | 4 | 1 | 8  | 7  | 10
+        Belle Lumière     | 7 | 3 | 1 | 3 | 6  | 8  | 10
+        Ouragan Club      | 6 | 2 | 2 | 2 | 5  | 5  |  8
+        Coca Bole         | 6 | 2 | 0 | 4 | 8  | 9  |  6
+        Sargonco          | 5 | 1 | 2 | 2 | 4  | 6  |  5
+        Mbatsé Club       | 7 | 0 | 4 | 3 | 2  | 7  |  4
       `,
       matches: `
+        7e journée | Sam. 12 déc. | Étoile du Centre  | 2-2 | Koukoulé FC         | @Stade de Hoani 15h00
+        7e journée | Sam. 12 déc. | Belle Lumière     | 2-0 | Mbatsé Club         | @Stade de Hoani 15h00
         6e journée | Sam. 28 nov. | Fomboni FC        | 1-1 | Étoile du Centre    | @Stade de El Hadj Matoir 15h00
         6e journée | Sam. 28 nov. | Belle Lumière     | 2-1 | Coca Bole           | @Stade de Djioezi 15h00
         6e journée | Dim. 29 nov. | Koukoulé FC       | 1-1 | Sargonco            | @Stade de Ndronroni 15h00
@@ -413,24 +430,24 @@ export const LEAGUES: Record<Island, Division[]> = {
     {
       label: "Division 2",
       phase: "Classement J8",
-      updated: "13 décembre 2026",
+      updated: "12 décembre 2026",
       table: `
         FC Itsamia       | 8 | 5 | 1 | 2 | 14 | 7  | 16
-        11 Rockets       | 7 | 4 | 1 | 2 | 18 | 5  | 13
+        11 Rockets       | 8 | 5 | 1 | 2 | 19 | 5  | 16
         Chikabwe USH     | 6 | 4 | 0 | 2 | 8  | 5  | 12
         Juno Club        | 7 | 3 | 2 | 2 | 15 | 8  | 11
         Silex Club       | 7 | 3 | 2 | 2 | 6  | 5  | 11
         Wemani Espoir    | 7 | 2 | 3 | 2 | 11 | 8  | 9
         Nkangani Sport   | 8 | 2 | 3 | 3 | 5  | 11 | 9
         Arsenal Club     | 7 | 2 | 2 | 3 | 9  | 10 | 8
-        Onze Étoiles     | 7 | 1 | 4 | 2 | 6  | 9  | 7
+        Onze Étoiles     | 8 | 1 | 4 | 3 | 6  | 10 | 7
         Dynamique CM     | 8 | 1 | 0 | 7 | 5  | 29 | 3
       `,
       matches: `
         8e journée | Mer. 09 déc. | Silex Club       | - | Wemani Espoir   | @Stade de Hoani 15h00
         8e journée | Mer. 09 déc. | Nkangani Sport   | - | FC Itsamia       | @Stade de Hoani 15h00
         8e journée | Mer. 09 déc. | Juno Club        | - | Dynamique CM    | @Stade de Hoani 15h00
-        8e journée | Sam. 12 déc. | Onze Rockets     | - | Onze Etoiles    | @Stade de Hoani 15h00
+        8e journée | Sam. 12 déc. | 11 Rockets       | 1-0 | Onze Etoiles    | @Stade de Hoani 15h00
         8e journée | Dim. 13 déc. | Arsenal Club     | - | Chikabwé        | @Stade de Hoani 15h00
         7e journée |              | Chikabwé USH     | 1-0 | Wemani FC
         7e journée |              | Onze Étoiles     | 1-3 | Juno Club

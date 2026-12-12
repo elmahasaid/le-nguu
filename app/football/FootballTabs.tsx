@@ -84,7 +84,7 @@ function ClubLogo({ name, size }: { name: string; size?: "m" }) {
   );
 }
 
-function StandingsCard({
+export function StandingsCard({
   kicker,
   title,
   phase,
