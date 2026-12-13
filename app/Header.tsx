@@ -39,7 +39,7 @@ export default function Header() {
 
             {/* BOUTON TÉLÉCHARGER LE JOURNAL */}
             <Link 
-              href="/journal" 
+              href="/editions" 
               style={{
                 backgroundColor: "#e8862a", // Couleur orange
                 color: "white",
