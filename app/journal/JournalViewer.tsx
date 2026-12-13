@@ -1,117 +1,43 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { pdf } from "@react-pdf/renderer";
-import type { Article } from "../lib/articles";
-import MyDocument from "./MyDocument";
-import { capturerClassements, preparerImage } from "./capture";
+import { useState } from "react";
 
-const champ = { padding: "10px", borderRadius: "6px", border: "1px solid #ccc" };
-const etiquette = { display: "flex", flexDirection: "column" as const, gap: "5px", fontWeight: "bold" };
-const enFrancais = (date: string) => date.split("-").reverse().join("/");
+const champ = { padding: "10px", borderRadius: "6px", border: "1px solid #ccc", display: "block", width: "100%" };
+const bouton = { background: "#103F31", color: "#fff", padding: "12px", border: 0, borderRadius: "6px", fontWeight: "bold" as const, cursor: "pointer" };
 
-// Remplace l'adresse de la photo par une version JPEG prête pour le PDF
-const avecPhoto = async (article: Article): Promise<Article> => ({
-  ...article,
-  image: article.image
-    ? (await preparerImage(new URL(article.image, window.location.origin).href)) ?? ""
-    : "",
-});
+export default function JournalViewer() {
+  const [debut, setDebut] = useState("");
+  const [fin, setFin] = useState("");
+  const [attente, setAttente] = useState(false);
+  const [message, setMessage] = useState("");
+  const bloque = !debut || !fin || attente;
 
-export default function JournalViewer({ articles }: { articles: Article[] }) {
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
-  const [etape, setEtape] = useState("");
-  const [erreur, setErreur] = useState("");
-
-  const filteredArticles = useMemo(() => {
-    if (!startDate || !endDate) return [];
-    const start = new Date(startDate).getTime();
-    const endOfDay = new Date(endDate).getTime() + 86400000;
-    return articles.filter((article) => {
-      const date = new Date(article.date).getTime();
-      return date >= start && date < endOfDay;
-    });
-  }, [articles, startDate, endDate]);
-
-  const desactive = filteredArticles.length === 0 || etape !== "";
-
-  const handleDownload = async () => {
-    setErreur("");
+  const telecharger = async (type: "lecture" | "impression") => {
+    setAttente(true);
+    setMessage("Fabrication du journal...");
     try {
-      setEtape("Préparation des photos...");
-      // La Une : les 4 premiers articles parus à la date de fin
-      const limite = new Date(endDate).getTime() + 86400000;
-      const une = await Promise.all(
-        articles.filter((a) => new Date(a.date).getTime() < limite).slice(0, 4).map(avecPhoto)
-      );
-      const contenu = await Promise.all(filteredArticles.map(avecPhoto));
-      const logo = await preparerImage(new URL("/logo.png", window.location.origin).href, 400);
-
-      setEtape("Récupération des classements...");
-      const { images, manquants } = await capturerClassements();
-
-      setEtape("Création du PDF...");
-      const blob = await pdf(
-        <MyDocument
-          une={une}
-          articles={contenu}
-          logo={logo}
-          classements={images}
-          startDate={enFrancais(startDate)}
-          endDate={enFrancais(endDate)}
-        />
-      ).toBlob();
-
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `Le-Nguu-Journal-${startDate}-au-${endDate}.pdf`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-      if (manquants.length) setErreur(`Classements absents du PDF : ${manquants.join(", ")}.`);
-    } catch (error) {
-      console.error("[journal] erreur PDF", error);
-      setErreur("Le PDF n'a pas pu être généré. Le détail est dans la console.");
+      const r = await fetch(`/api/journal?debut=${debut}&fin=${fin}&type=${type}`);
+      if (!r.ok) return setMessage(await r.text());
+      const lien = document.createElement("a");
+      lien.href = URL.createObjectURL(await r.blob());
+      lien.download = r.headers.get("X-Nom") ?? "le-nguu.pdf";
+      lien.click();
+      setTimeout(() => URL.revokeObjectURL(lien.href), 1000);
+      setMessage(decodeURIComponent(r.headers.get("X-Rapport") ?? ""));
+    } catch {
+      setMessage("Le serveur ne répond pas.");
     } finally {
-      setEtape("");
+      setAttente(false);
     }
   };
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "15px", maxWidth: "400px" }}>
-      <label style={etiquette}>
-        <span>Date de début :</span>
-        <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} style={champ} />
-      </label>
-
-      <label style={etiquette}>
-        <span>Date de fin :</span>
-        <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} style={champ} />
-      </label>
-
-      <button
-        onClick={handleDownload}
-        disabled={desactive}
-        style={{
-          backgroundColor: desactive ? "#ccc" : "#0f3d2e",
-          color: "white",
-          padding: "12px 24px",
-          border: "none",
-          borderRadius: "6px",
-          fontSize: "16px",
-          fontWeight: "bold",
-          cursor: desactive ? "not-allowed" : "pointer",
-          marginTop: "10px",
-        }}
-      >
-        {etape || `📥 Télécharger le PDF (${filteredArticles.length} articles)`}
-      </button>
-
-      {erreur && <p role="alert" style={{ color: "#a40000" }}>{erreur}</p>}
+      <label>Date de début<input type="date" value={debut} onChange={(e) => setDebut(e.target.value)} style={champ} /></label>
+      <label>Date de fin<input type="date" value={fin} onChange={(e) => setFin(e.target.value)} style={champ} /></label>
+      <button style={{ ...bouton, opacity: bloque ? 0.5 : 1 }} disabled={bloque} onClick={() => telecharger("lecture")}>Télécharger le PDF de lecture (A4)</button>
+      <button style={{ ...bouton, opacity: bloque ? 0.5 : 1 }} disabled={bloque} onClick={() => telecharger("impression")}>Télécharger le PDF d’impression (A3)</button>
+      {message && <p role="status" style={{ whiteSpace: "pre-wrap" }}>{message}</p>}
     </div>
   );
 }

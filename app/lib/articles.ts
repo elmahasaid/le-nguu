@@ -134,3 +134,24 @@ export const getArticle = (rubriqueSlug: string, slug: string) =>
 
 export const getArticlesByRubrique = (rubriqueSlug: string) =>
   getAllArticles().filter((a) => a.rubriqueSlug === rubriqueSlug);
+
+// =====================================================================
+//  AJOUT : FONCTION DE RECHERCHE
+// =====================================================================
+export function searchArticles(query: string): Article[] {
+  if (!query || query.trim() === "") return [];
+  
+  const q = query.toLowerCase().trim();
+  const all = getAllArticles();
+  
+  return all.filter((article) => {
+    const cleanText = article.html.replace(/<[^>]+>/g, " ").toLowerCase();
+    return (
+      article.titre.toLowerCase().includes(q) ||
+      article.chapeau.toLowerCase().includes(q) ||
+      cleanText.includes(q) ||
+      article.rubrique.toLowerCase().includes(q) ||
+      article.auteur.toLowerCase().includes(q)
+    );
+  });
+}

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -27,16 +26,36 @@ export default function Header() {
           <em>Informer · Éclairer · Rassembler</em>
 
           <div className="tr">
-            <label className="srch">
-              🔍 <input type="search" placeholder="Rechercher…" />
-            </label>
+            {/* FORMULAIRE DE RECHERCHE FONCTIONNEL */}
+            <form action="/recherche" method="get" className="srch" style={{ display: "flex", alignItems: "center" }}>
+              <span style={{ marginRight: "5px" }}>🔍</span>
+              <input 
+                type="search" 
+                name="q" 
+                placeholder="Rechercher…" 
+                style={{ border: "none", outline: "none", background: "transparent", width: "100%" }} 
+              />
+            </form>
 
-            <div className="soc">
-              <a href="#">f</a>
-              <a href="#">X</a>
-              <a href="#">▶</a>
-              <a href="#">in</a>
-            </div>
+            {/* BOUTON TÉLÉCHARGER LE JOURNAL */}
+            <Link 
+              href="/journal" 
+              style={{
+                backgroundColor: "#e8862a", // Couleur orange
+                color: "white",
+                padding: "6px 14px",
+                borderRadius: "4px",
+                fontSize: "12px",
+                fontWeight: "bold",
+                textDecoration: "none",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px",
+                marginLeft: "15px"
+              }}
+            >
+              📰 Télécharger le Journal en PDF
+            </Link>
           </div>
         </div>
       </div>
