@@ -80,7 +80,7 @@ window.composer = function (date) {
       if (!reste.some((x) => x.textContent.trim() || x.nodeName !== "#text")) { renvoi.remove(); return zone; }
       const suite = el("article", "art");
       suite.dataset.titre = nom;
-      const tete = el("div", "tete"), sur = el("div", "sur"), c = el("div", "corps");
+      const tete = el("div", "tete"), sur = el("div", "sur", "Suite de la page 00"), c = el("div", "corps");
       tete.append(sur, el("h2", "", nom));
       c.append(...reste);
       suite.append(tete, c);
