@@ -6,8 +6,9 @@ import matter from "gray-matter";
 import { chromium } from "playwright";
 import { PDFDocument } from "pdf-lib";
 import { getAllArticles } from "../app/lib/articles";
+import { pagesClassements } from "./classements-page";
 import { RUBRIQUES } from "./chemin-de-fer";
-import { CSS, bloc, essentiel, une, resultats, infographie, services, e, type Art } from "./gabarits";
+import { CSS, bloc, essentiel, une, infographie, services, e, type Art } from "./gabarits";
 
 // Polices installées dans le projet (paquets @fontsource) : pas besoin d'internet
 const POLICES = ["libre-baskerville/700", "cormorant-garamond/500", "source-serif-4/400", "source-serif-4/700", "source-serif-4/400-italic", "inter/400", "inter/600"]
@@ -41,12 +42,11 @@ async function main() {
   };
   const sources = [...RUBRIQUES.map((r) => r.titre), "Autres actualités"].map((titre) => {
     let contenu = tries.filter((a) => rubriqueDe(a) === titre).map(bloc).join("");
-    if (titre === "Sport") contenu += resultats();
     if (titre === "Économie") contenu += infographie(data.infographie);
     if (titre.startsWith("Magazine")) contenu += services(data);
     return contenu ? `<div data-titre="${e(titre)}">${contenu}</div>` : "";
   }).join("");
-  const corps = `<main>${une(tries, data, date)}</main><template id="essentiel">${essentiel(tries.slice(1), data, date)}</template><div id="sources" style="display:none">${sources}</div>`;
+  const corps = `<main>${une(tries, data, date)}</main><template id="essentiel">${essentiel(tries.slice(1), data, date)}</template><div id="sources" style="display:none">${sources}${pagesClassements()}</div>`;
 
   fs.mkdirSync("journal/sortie", { recursive: true });
   const html = path.resolve("journal/sortie/edition.html");
@@ -54,6 +54,7 @@ async function main() {
 
   const navigateur = await chromium.launch();
   let brut: Buffer;
+  let finales = 0; // nombre de pages de classement, gardées à la fin du livret
   try {
     const page = await navigateur.newPage();
     await page.emulateMedia({ media: "print" });
@@ -62,7 +63,8 @@ async function main() {
     if (manquantes.length) throw new Error(`Polices non chargées : ${manquantes.join(", ")}`);
     await page.evaluate("document.fonts.ready");
     await page.addScriptTag({ path: "journal/flux.js" });
-    const bilan = (await page.evaluate(`composer(${JSON.stringify(date)})`)) as { erreurs: string[]; avis: string[] };
+    const bilan = (await page.evaluate(`composer(${JSON.stringify(date)})`)) as { erreurs: string[]; avis: string[]; classements: number };
+    finales = bilan.classements;
     erreurs.push(...bilan.erreurs);
     avis.push(...bilan.avis);
     brut = await page.pdf({ preferCSSPageSize: true, printBackground: true });
@@ -91,7 +93,8 @@ async function main() {
     for (let i = 0; i < n / 4; i++) {
       for (const paire of [[n - 2 * i, 2 * i + 1], [2 * i + 2, n - 1 - 2 * i]]) {
         const feuille = livret.addPage([1190.55, 841.89]);
-        paire.forEach((p, c) => p <= total && feuille.drawPage(a4[p - 1], { x: c * 595.275, y: 0, width: 595.275, height: 841.89 }));
+        // Les pages blanches éventuelles se placent avant les classements, qui restent à la fin
+        paire.map((p) => (p <= total - finales ? p : p > n - finales ? p - (n - total) : 0)).forEach((p, c) => p && feuille.drawPage(a4[p - 1], { x: c * 595.275, y: 0, width: 595.275, height: 841.89 }));
       }
     }
     fs.writeFileSync(`${nom}-impression-A3.pdf`, await livret.save());

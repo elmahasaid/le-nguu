@@ -62,16 +62,13 @@ ${table("Chronologie", ["Date", "Fait"], d.chronologie.map((c: any) => [c.date, 
 <footer><span>LE NGUU. Le journal des Comores et d’ailleurs</span><b class="num"></b></footer></section>`;
 }
 
-// Espace insécable avant : ; ! ? » pour ne jamais commencer une ligne par ces signes
-const titre = (s: unknown) => e(s).replace(/ (?=[:!?»]|;)/g, "\u00a0");
-
 export function une(liste: Art[], d: any, date: string) {
   const [p, ...s] = liste;
   return `<section class="page une" data-n="1"><div class="devise">Informer · Éclairer · Rassembler</div>
 <div class="manchette"><img class="logo" src="${src("/logo.png")}"><h1>LE NGUU</h1><p>Une information fiable, pour comprendre notre monde</p></div>
 <div class="ours"><span>${date}</span><span>Le journal des Comores et d’ailleurs</span><span>${d.numero ? `N° ${e(d.numero)}` : ""} ${e(d.prix)}</span></div>
-${p ? `<div class="deux"><div><div class="sur">${e(p.categorie)}</div><h2>${titre(p.titre)}</h2><p class="chapo">${e(p.chapeau)}</p>${photo(p, "grande")}<b class="lire" data-ref="${e(p.slug)}"></b></div>
-<aside>${s.slice(0, 4).map((a) => `<div><div class="sur">${e(a.rubrique)}</div><h4>${titre(a.titre)}</h4><p>${e(a.chapeau)}</p><b class="lire" data-ref="${e(a.slug)}"></b></div>`).join("")}</aside></div>` : ""}</section>`;
+${p ? `<div class="deux"><div><div class="sur">${e(p.categorie)}</div><h2>${e(p.titre)}</h2><p class="chapo">${e(p.chapeau)}</p>${photo(p, "grande")}<b class="lire" data-ref="${e(p.slug)}"></b></div>
+<aside>${s.slice(0, 4).map((a) => `<div><div class="sur">${e(a.rubrique)}</div><h4>${e(a.titre)}</h4><b class="lire" data-ref="${e(a.slug)}"></b></div>`).join("")}</aside></div>` : ""}</section>`;
 }
 
 export const CSS = `@page{size:210mm 297mm;margin:0}*{box-sizing:border-box;margin:0;padding:0}
@@ -92,7 +89,12 @@ figure img{display:block;margin:0 auto;max-width:100%}.grande img{max-height:105
 .renvoi{text-align:right;font-weight:600;color:#103F31}
 .trio{display:flex;gap:4mm}.trio .tab{flex:1;min-width:0}table{width:100%;border-collapse:collapse;color:#242424}th{background:#103F31;color:#fff;text-align:left}td,th{padding:.4mm 1mm;border-bottom:.5pt solid #E2E2E2}
 .breves{columns:2;column-gap:6mm}.breves>div{break-inside:avoid;border-bottom:.5pt solid #E2E2E2;padding:2mm 0}
-.zone>.trio,.info,.pub{flex:none}.info,.pub{background:#F8F7F3;padding:3mm}.barres{display:flex;align-items:flex-end;gap:3mm}.barres div{flex:1;text-align:center}.barres i{display:block;background:#198C43}.pub img{max-width:100%;max-height:60mm}
+.zone>.trio,.info,.pub{flex:none}.une .grande img{max-height:none}
+.classement{flex:none}.classement h4{display:flex;justify-content:space-between;align-items:center;padding:1mm 2mm}.classement h4 small{color:inherit}
+.classement table{font-size:8pt;line-height:9pt}.classement th{background:#242424;text-align:center;padding:.5mm}.classement td{text-align:center;height:4.4mm;padding:0 .5mm}
+.classement .club{text-align:left;width:46%;white-space:nowrap}.club img,.club i{display:inline-block;width:3.6mm;height:3.6mm;object-fit:contain;vertical-align:middle;margin-right:1.5mm}.club i{border-radius:50%;background:#103F31;color:#fff;font:600 4.5pt/3.6mm Inter,sans-serif;text-align:center}
+.legende{display:flex;flex-wrap:wrap;gap:3mm;margin-top:1mm;font:7pt Inter,sans-serif;color:#555}.legende i{display:inline-block;width:2.5mm;height:2.5mm;margin-right:1mm}
+.info,.pub{background:#F8F7F3;padding:3mm}.barres{display:flex;align-items:flex-end;gap:3mm}.barres div{flex:1;text-align:center}.barres i{display:block;background:#198C43}.pub img{max-width:100%;max-height:60mm}
 .devise{background:#103F31;color:#fff;padding:1mm 2mm;font:8pt Inter,sans-serif}.manchette{display:flex;align-items:center;gap:4mm}.logo{width:24mm;height:15mm;object-fit:contain}.manchette h1{flex:1;text-align:center;font-size:48pt;line-height:52pt;color:#103F31;white-space:nowrap}.manchette p{width:30mm;font-style:italic}
 .ours{display:flex;justify-content:space-between;border-top:2pt double #103F31;border-bottom:.5pt solid #103F31;padding:1mm 0}
-.deux{display:flex;gap:5mm}.deux>div{flex:3}.deux aside{flex:1}.une h2{font-size:28pt;line-height:33pt}.deux{flex:1;min-height:0}.deux>div{display:flex;flex-direction:column;gap:2mm}.une .grande{flex:1;min-height:0;display:flex;flex-direction:column}.une .grande img{flex:1 1 0;height:auto;min-height:0}.une figcaption{flex:none}aside>div{border-bottom:.5pt solid #E2E2E2;padding:3mm 0}.une .grande img{max-height:none}aside p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;margin:1mm 0}`;
+.deux{display:flex;gap:5mm}.deux>div{flex:3}.deux aside{flex:1}.une h2{font-size:28pt;line-height:33pt}.deux{flex:1;min-height:0}.deux>div{display:flex;flex-direction:column;gap:2mm}.une .grande{flex:1;min-height:0;display:flex;flex-direction:column}.une .grande img{flex:1 1 0;height:auto;min-height:0}.une figcaption{flex:none}aside>div{border-bottom:.5pt solid #E2E2E2;padding:3mm 0}`;

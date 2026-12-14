@@ -14,7 +14,7 @@ export async function GET(req: Request) {
   if (![debut, fin].every((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)) || debut > fin)
     return new Response("Dates invalides.", { status: 400 });
   try {
-    await promisify(execFile)(process.execPath, ["node_modules/tsx/dist/cli.mjs", "journal/generer.ts", fin, debut], { timeout: 180000 });
+    await promisify(execFile)(process.execPath, ["node_modules/tsx/dist/cli.mjs", "journal/generer.ts", fin, debut], { timeout: 280000, env: { ...process.env, SITE_URL: new URL(req.url).origin } });
   } catch (e) {
     return new Response(`Génération impossible : ${(e as { stderr?: string }).stderr || (e as Error).message}`, { status: 500 });
   }

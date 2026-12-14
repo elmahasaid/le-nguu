@@ -80,7 +80,7 @@ window.composer = function (date) {
       if (!reste.some((x) => x.textContent.trim() || x.nodeName !== "#text")) { renvoi.remove(); return zone; }
       const suite = el("article", "art");
       suite.dataset.titre = nom;
-      const tete = el("div", "tete"), sur = el("div", "sur", "Suite de la page 00"), c = el("div", "corps");
+      const tete = el("div", "tete"), sur = el("div", "sur"), c = el("div", "corps");
       tete.append(sur, el("h2", "", nom));
       c.append(...reste);
       suite.append(tete, c);
@@ -128,5 +128,5 @@ window.composer = function (date) {
     if (!i.naturalWidth) erreurs.push(`Image introuvable : ${i.src}`);
     else if (i.clientWidth && i.naturalWidth / (i.clientWidth / 96) < 150) avis.push(`Photo trop petite pour l’impression (${i.naturalWidth} px de large) : ${i.src.split("/").pop()}`);
   }
-  return { erreurs, avis };
+  return { erreurs, avis, classements: pages.filter((p) => p.querySelector(".classement")).length };
 };
