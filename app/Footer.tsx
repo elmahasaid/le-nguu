@@ -57,7 +57,7 @@ export default function Footer() {
               <a href="#">👤 Se connecter</a>
             </li>
             <li>
-              <a href="/editions">📰 Télécharger le Journal en PDF </a>
+              <a href="/journal">📰 Télécharger le Journal en PDF </a>
             </li>
           </ul>
         </div>
