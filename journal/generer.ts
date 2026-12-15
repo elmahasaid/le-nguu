@@ -1,8 +1,10 @@
-// Usage : npx tsx journal/generer.ts 2026-12-13 [date de début]
+// Fabrique le journal. Utilisé par la page /journal (en local et sur Vercel) et par journal/cli.ts
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import matter from "gray-matter";
+import os from "node:os";
+import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { PDFDocument } from "pdf-lib";
 import { getAllArticles } from "../app/lib/articles";
@@ -15,10 +17,35 @@ const POLICES = ["libre-baskerville/700", "cormorant-garamond/500", "source-seri
   .map((p) => `<link rel="stylesheet" href="${pathToFileURL(path.resolve("node_modules/@fontsource", `${p}.css`)).href}">`).join("");
 const norme = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-async function main() {
-  const fin = process.argv[2];
+// Réduit photos et logos avant de les mettre dans le PDF (sinon il pèse des dizaines de Mo)
+async function alleger(html: string) {
+  // sharp est facultatif : sans lui, les images sont intégrées telles quelles (PDF plus lourd)
+  const sharp = await import("sharp").then((m) => m.default).catch(() => null);
+  if (!sharp) return html;
+  const urls = [...new Set([...html.matchAll(/src="(file:[^"]+)"/g)].map((m) => m[1]))];
+  for (const url of urls) {
+    try {
+      const fichier = fileURLToPath(url.replace(/&amp;/g, "&"));
+      const logo = /[\\/](clubs[\\/]|logo\.)/.test(fichier);
+      const image = sharp(fichier).rotate().resize({ width: logo ? 240 : 1600, height: logo ? 240 : 1600, fit: "inside", withoutEnlargement: true });
+      const octets = await (logo ? image.png() : image.flatten({ background: "#ffffff" }).jpeg({ quality: 80 })).toBuffer();
+      html = html.split(`src="${url}"`).join(`src="data:image/${logo ? "png" : "jpeg"};base64,${octets.toString("base64")}"`);
+    } catch {
+      // Fichier absent ou illisible : laissé tel quel, le rapport le signalera
+    }
+  }
+  return html;
+}
+
+async function lancer() {
+  if (!process.env.VERCEL) return chromium.launch();
+  const serveur = (await import("@sparticuz/chromium")).default;
+  return chromium.launch({ executablePath: await serveur.executablePath(), args: serveur.args, headless: true });
+}
+
+export async function generer(fin: string, debutChoisi?: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fin ?? "")) throw new Error("Date attendue : AAAA-MM-JJ");
-  const debut = process.argv[3] ?? new Date(Date.parse(fin) - 6 * 864e5).toISOString().slice(0, 10);
+  const debut = debutChoisi ?? new Date(Date.parse(fin) - 6 * 864e5).toISOString().slice(0, 10);
   const date = new Date(fin).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const data = JSON.parse(fs.readFileSync("journal/edition.json", "utf8"));
 
@@ -48,11 +75,11 @@ async function main() {
   }).join("");
   const corps = `<main>${une(tries, data, date)}</main><template id="essentiel">${essentiel(tries.slice(1), data, date)}</template><div id="sources" style="display:none">${sources}${pagesClassements()}</div>`;
 
-  fs.mkdirSync("journal/sortie", { recursive: true });
-  const html = path.resolve("journal/sortie/edition.html");
-  fs.writeFileSync(html, `<!doctype html><html lang="fr"><head><meta charset="utf-8">${POLICES}<style>${CSS}</style></head><body>${corps}</body></html>`);
+  const dossier = fs.mkdtempSync(path.join(os.tmpdir(), "journal-"));
+  const html = path.join(dossier, "edition.html");
+  fs.writeFileSync(html, await alleger(`<!doctype html><html lang="fr"><head><meta charset="utf-8">${POLICES}<style>${CSS}</style></head><body>${corps}</body></html>`));
 
-  const navigateur = await chromium.launch();
+  const navigateur = await lancer();
   let brut: Buffer;
   let finales = 0; // nombre de pages de classement, gardées à la fin du livret
   try {
@@ -62,7 +89,7 @@ async function main() {
     const manquantes = await page.evaluate(`Promise.all(["700 12px 'Libre Baskerville'","500 12px 'Cormorant Garamond'","12px 'Source Serif 4'","12px Inter"].map(f=>document.fonts.load(f).then(r=>r.length?null:f))).then(l=>l.filter(Boolean))`) as string[];
     if (manquantes.length) throw new Error(`Polices non chargées : ${manquantes.join(", ")}`);
     await page.evaluate("document.fonts.ready");
-    await page.addScriptTag({ path: "journal/flux.js" });
+    await page.addScriptTag({ path: path.join(process.cwd(), "journal", "flux.js") });
     const bilan = (await page.evaluate(`composer(${JSON.stringify(date)})`)) as { erreurs: string[]; avis: string[]; classements: number };
     finales = bilan.classements;
     erreurs.push(...bilan.erreurs);
@@ -79,11 +106,7 @@ async function main() {
   doc.setAuthor("LE NGUU");
   doc.setSubject("Le journal des Comores et d’ailleurs");
   const numerique = await doc.save();
-  const nom = `journal/sortie/le-nguu-${fin}`;
-  // Efface les sorties précédentes pour ne jamais servir un ancien PDF
-  for (const f of [".pdf", "-BROUILLON.pdf", "-impression-A3.pdf"]) fs.rmSync(nom + f, { force: true });
-  fs.writeFileSync(`${nom}${erreurs.length ? "-BROUILLON" : ""}.pdf`, numerique);
-  fs.writeFileSync(`${nom}-rapport.txt`, [...erreurs.map((x) => `BLOQUANT : ${x}`), ...avis.map((x) => `À vérifier : ${x}`)].join("\n") || "Aucune anomalie détectée.");
+  let impression: Uint8Array | undefined;
 
   // Imposition en livret (A3 paysage, retournement sur le bord court)
   if (!erreurs.length) {
@@ -97,9 +120,27 @@ async function main() {
         paire.map((p) => (p <= total - finales ? p : p > n - finales ? p - (n - total) : 0)).forEach((p, c) => p && feuille.drawPage(a4[p - 1], { x: c * 595.275, y: 0, width: 595.275, height: 841.89 }));
       }
     }
-    fs.writeFileSync(`${nom}-impression-A3.pdf`, await livret.save());
+    impression = await livret.save();
   }
-  console.log(erreurs.length ? `BROUILLON, ${erreurs.length} point(s) à corriger :\n${erreurs.join("\n")}` : `Édition prête : PDF numérique et PDF d’impression (${avis.length} point(s) à vérifier).`);
+  fs.rmSync(dossier, { recursive: true, force: true });
+  const rapport = [...erreurs.map((x) => `BLOQUANT : ${x}`), ...avis.map((x) => `À vérifier : ${x}`)].join("\n") || "Aucune anomalie détectée.";
+  return { numerique, impression, rapport, nom: `le-nguu-${fin}${erreurs.length ? "-BROUILLON" : ""}` };
 }
 
-main().catch((err) => { console.error(err.message); process.exit(1); });
+// Mode ligne de commande, comme avant : npx tsx journal/generer.ts 2026-12-13 [date de début]
+if (/journal[\\/]generer\.ts$/.test(process.argv[1] ?? "")) {
+  generer(process.argv[2], process.argv[3])
+    .then((j) => {
+      const base = `journal/sortie/le-nguu-${process.argv[2]}`;
+      fs.mkdirSync("journal/sortie", { recursive: true });
+      for (const f of [".pdf", "-BROUILLON.pdf", "-impression-A3.pdf"]) fs.rmSync(base + f, { force: true });
+      fs.writeFileSync(`journal/sortie/${j.nom}.pdf`, j.numerique);
+      fs.writeFileSync(`${base}-rapport.txt`, j.rapport);
+      if (j.impression) fs.writeFileSync(`${base}-impression-A3.pdf`, j.impression);
+      console.log(j.nom.endsWith("BROUILLON") ? `BROUILLON :\n${j.rapport}` : `Édition prête.\n${j.rapport}`);
+    })
+    .catch((err) => {
+      console.error(err.message);
+      process.exit(1);
+    });
+}
