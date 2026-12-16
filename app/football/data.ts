@@ -128,7 +128,7 @@ export const LEAGUES: Record<Island, Division[]> = {
         Fekandza Club      | 7 | 2 | 0 | 5 | 5  | 15 | 6
       `,
       matches: `
-        8e journée | Sam. 12 déc. | Djabal FC          | 2-1 | US Zilimadjou      | @Stade d'Iconi 15h00
+        8e journée | Sam. 12 déc. | Djabal FC          | 2-1 | US Zilimadjou      | @Stade d'Iconi 15h00 | https://youtu.be/w36w3ODEruk
         8e journée | Sam. 12 déc. | FC Hantsindzi      | 4-1 | Etoile des Comores | @Stade de Hantsindzi 15h00
         8e journée | Sam. 12 déc. | Elan Club          | 1-1 | Angelus Club       | @Stade de Mitsoudjé 15h00
         8e journée | Sam. 12 déc. | Atomic Ngomé       | 1-1 | Amical Club        | @Stade de Mitsamiouli 15h00
@@ -140,7 +140,7 @@ export const LEAGUES: Record<Island, Division[]> = {
         7e journée | Dim. 06 déc. | Fekandza Club      | 2-1 | Amical Club        | @Madjeouéni
         7e journée | Dim. 06 déc. | FC Malé            | 1-0 | FC Chouani         | @Malé
         7e journée | Dim. 06 déc. | Volcan Club        | 1-1 | Atomic Ngomé       | @Moroni
-        6e journée | Sam. 21 nov. | US Zilimadjou      | 0-1 | Volcan Club        | @Moroni
+        6e journée | Sam. 21 nov. | US Zilimadjou      | 0-1 | Volcan Club        | @Moroni | https://youtu.be/il3bv6Pj1aI
         6e journée | Sam. 21 nov. | Fekandza Club      | 1-2 | Etoile des Comores | @Madjeouéni
         6e journée | Sam. 21 nov. | Amical Club        | 1-1 | Djabal FC          | @Chezani
         6e journée | Sam. 21 nov. | FC Chouani         | 1-1 | Angelus Club       | @Nioumadzaha

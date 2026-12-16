@@ -23,9 +23,18 @@ export interface Match {
   scoreAway?: number;
   pens?: string;
   venue?: string; // stade, ex. "Stade de Moroni"
+  video?: string; // lien YouTube du match (facultatif)
 }
 
 const SPLIT = /\t|\||;/; // séparateurs acceptés : | ou ; ou tabulation (copier-coller Excel)
+
+/** Reconnaît un lien YouTube (youtu.be, youtube.com/watch, shorts, live…) et le nettoie (sans les paramètres de suivi). */
+const videoUrl = (s: string): string | undefined => {
+  if (!/^(https?:\/\/|www\.|m\.youtube|youtu)/i.test(s)) return undefined;
+  const url = /^https?:\/\//i.test(s) ? s : `https://${s}`;
+  const id = /(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/.exec(url)?.[1];
+  return id ? `https://www.youtube.com/watch?v=${id}` : url;
+};
 
 const skip = (line: string) =>
   !line || line.startsWith("#") || line.startsWith("//");
@@ -80,7 +89,8 @@ export function parseStandings(text: string): Standing[] {
  *   Tour | Date | Équipe domicile | Score | Équipe extérieur
  *   Tour | Date | Équipe domicile | Score | Équipe extérieur | Tirs au but
  *   Tour | Date | Équipe domicile | Score | Équipe extérieur | @Stade de Moroni
- * - Après l'équipe extérieur, on peut ajouter : les tirs au but (ex. 4-3) et/ou le stade,
+ *   Tour | Date | Équipe domicile | Score | Équipe extérieur | https://youtu.be/xxxxxxxxxxx   (vidéo du match)
+ * - Après l'équipe extérieur, on peut ajouter : les tirs au but (ex. 4-3), le lien YouTube du match et/ou le stade,
  *   le stade étant précédé d'un @ (ex. @Stade d'Iconi). L'ordre n'a pas d'importance.
  * - Score : 2-1   (laisser "-" ou vide si le match n'est pas encore joué)
  * - Date  : texte libre, ex. "15 nov." ou "22 nov. 15h30"
@@ -96,9 +106,11 @@ export function parseMatches(text: string): Match[] {
     const [round, date, home, score, away] = p;
     let pens: string | undefined;
     let venue: string | undefined;
+    let video: string | undefined;
     for (const extra of p.slice(5)) {
       if (!extra) continue;
       if (extra.startsWith("@")) venue = extra.slice(1).trim();
+      else if (videoUrl(extra)) video = videoUrl(extra);
       else pens = extra;
     }
     const m = score.match(/^(\d+)\s*[-–:]\s*(\d+)$/);
@@ -111,6 +123,7 @@ export function parseMatches(text: string): Match[] {
       scoreAway: m ? Number(m[2]) : undefined,
       pens: pens || undefined,
       venue: venue || undefined,
+      video,
     });
   }
   return out;

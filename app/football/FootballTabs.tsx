@@ -370,6 +370,31 @@ function MatchList({ text, empty }: { text: string; empty: string }) {
                 {m.venue && (
                   <span className="fb-venue">{m.venue}</span>
                 )}
+
+                {m.video && (
+                  <a
+                    className="fb-video"
+                    href={m.video}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Voir le match sur YouTube"
+                    aria-label={`Voir ${m.home} contre ${m.away} sur YouTube`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`https://i.ytimg.com/vi/${
+                        /[?&]v=([\w-]{11})/.exec(m.video)?.[1] ?? ""
+                      }/mqdefault.jpg`}
+                      alt=""
+                      loading="lazy"
+                    />
+                    <span className="fb-video-play" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14">
+                        <path d="M8 5v14l11-7z" fill="#fff" />
+                      </svg>
+                    </span>
+                  </a>
+                )}
               </li>
             );
           })}
