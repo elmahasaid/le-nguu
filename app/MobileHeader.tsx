@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useAuth } from "./AuthProvider";
 
 const MENU = [
   { name: "À la Une", href: "/" },
@@ -19,6 +20,7 @@ const MENU = [
 export default function MobileHeader() {
   const pathname = usePathname();
   const router = useRouter();
+  const { user, ready, openLogin, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -173,6 +175,22 @@ export default function MobileHeader() {
           </ul>
 
           <div className="m-panel-extra">
+            {/* CONNEXION : ferme le menu puis ouvre la fenêtre Google */}
+            {ready && (
+              <a
+                href="#"
+                title={user?.email}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setOpen(false);
+                  if (user) logout();
+                  else openLogin();
+                }}
+              >
+                👤 {user ? `${user.name.split(" ")[0]} · Se déconnecter` : "Se connecter"}
+              </a>
+            )}
+            <a href="/journal">📰 Télécharger le Journal en PDF</a>
             <a href="https://www.juwu.fr" target="_blank" rel="noopener noreferrer">JUWU.fr, la boutique</a>
             <a href="https://www.nguzoyamsomo.fr" target="_blank" rel="noopener noreferrer">Nguzo Ya Msomo</a>
             <a href="#" className="m-don">Soutenir Le Nguu</a>

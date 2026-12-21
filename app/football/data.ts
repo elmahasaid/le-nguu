@@ -111,23 +111,29 @@ export const LEAGUES: Record<Island, Division[]> = {
   ngazidja: [
     {
       label: "Division 1",
-      phase: "Classement J8",
-      updated: "12 décembre 2026",
+      phase: "Classement J9",
+      updated: "19 décembre 2026",
       table: `
-        Djabal FC          | 8 | 5 | 2 | 1 | 16 | 3  | 17
-        US Zilimadjou      | 8 | 4 | 1 | 3 | 9  | 6  | 13
-        Elan Club          | 8 | 3 | 4 | 1 | 7  | 7  | 13
-        Volcan Club        | 8 | 4 | 0 | 4 | 7  | 8  | 12
-        FC Hantsindzi      | 8 | 3 | 3 | 2 | 12 | 8  | 12
-        FC Malé            | 8 | 3 | 3 | 2 | 11 | 11 | 12
-        Amical Club        | 8 | 2 | 4 | 2 | 10 | 9  | 10
-        Angelus Club       | 8 | 2 | 3 | 3 | 8  | 11 | 9
-        Atomic Ngomé       | 8 | 2 | 3 | 3 | 10 | 9  | 9
-        Etoile des Comores | 8 | 2 | 2 | 4 | 11 | 17 | 8
-        FC Chouani         | 7 | 1 | 3 | 3 | 5  | 7  | 6
-        Fekandza Club      | 7 | 2 | 0 | 5 | 5  | 15 | 6
+        Djabal FC          | 9 | 6 | 2 | 1 | 17 | 3  | 20
+        US Zilimadjou      | 9 | 5 | 1 | 3 | 12 | 6  | 16
+        Elan Club          | 9 | 3 | 4 | 2 | 8  | 10 | 13
+        Volcan Club        | 9 | 4 | 1 | 4 | 8  | 9  | 13
+        FC Hantsindzi      | 9 | 3 | 3 | 3 | 12 | 9  | 12
+        FC Malé            | 9 | 3 | 4 | 2 | 11 | 11 | 13
+        Amical Club        | 9 | 2 | 5 | 2 | 11 | 10 | 11
+        Angelus Club       | 9 | 2 | 3 | 4 | 8  | 14 | 9
+        Atomic Ngomé       | 9 | 2 | 4 | 3 | 10 | 9  | 10
+        Etoile des Comores | 9 | 3 | 2 | 4 | 14 | 18 | 11
+        FC Chouani         | 8 | 1 | 4 | 3 | 5  | 7  | 7
+        Fekandza Club      | 8 | 2 | 1 | 5 | 5  | 15 | 7
       `,
       matches: `
+        9e journée | Sam. 19 déc. | US Zilimadjou      | 3-0 | Angelus Club        | @Stade de Moroni 15h00
+        9e journée | Sam. 19 déc. | Fekandza Club      | 0-0 | FC Malé             | @Stade de Madjeouéni 15h00
+        9e journée | Sam. 19 déc. | Etoile des Comores | 3-1 | Elan Club           | @Stade de Nioumadzaha 15h00
+        9e journée | Sam. 19 déc. | Amical Club        | 1-1 | Volcan Club         | @Stade de Chezani 15h00
+        9e journée | Sam. 19 déc. | Djabal FC          | 1-0 | FC Hantsindzi       | @Stade d'Iconi 15h00
+        9e journée | Sam. 19 déc. | FC Chouani         | 0-0 | Atomic Ngomé        | @Stade de Mitsoudjé 15h00
         8e journée | Sam. 12 déc. | Djabal FC          | 2-1 | US Zilimadjou      | @Stade d'Iconi 15h00 | https://youtu.be/w36w3ODEruk
         8e journée | Sam. 12 déc. | FC Hantsindzi      | 4-1 | Etoile des Comores | @Stade de Hantsindzi 15h00
         8e journée | Sam. 12 déc. | Elan Club          | 1-1 | Angelus Club       | @Stade de Mitsoudjé 15h00
@@ -185,29 +191,45 @@ export const LEAGUES: Record<Island, Division[]> = {
     },
     {
       label: "Division 2",
-      phase: "Classement J9",
-      updated: "13 décembre 2026",
+      phase: "Classement J11",
+      updated: "20 décembre 2026",
       table: `
-        Alizé Fort          | 9 | 7 | 2 | 0 | 17 | 8  | 23
-        US Mbeni            | 9 | 6 | 2 | 1 | 16 | 7  | 20
-        Ngaya Club          | 9 | 6 | 1 | 2 | 17 | 8  | 19
-        Petit Harlem        | 8 | 5 | 2 | 1 | 14 | 6  | 17
+        Alizé Fort          | 10 | 7 | 2 | 1 | 17 | 11 | 23
+        US Mbeni            | 10 | 6 | 2 | 2 | 16 | 9  | 20
+        Ngaya Club          | 10 | 6 | 2 | 2 | 18 | 9  | 20
+        Petit Harlem        | 9 | 5 | 3 | 1 | 15 | 7  | 18
         FC Mvoumbari        | 9 | 4 | 3 | 2 | 12 | 9  | 15
-        AJSD Club           | 8 | 4 | 1 | 3 | 14 | 8  | 13
-        FC Mtsamdou         | 9 | 3 | 5 | 1 | 8  | 6  | 14
+        AJSD Club           | 9 | 4 | 1 | 4 | 14 | 10 | 13
+        FC Mtsamdou         | 10 | 3 | 6 | 1 | 8  | 6  | 15
         Enfants des Comores | 9 | 3 | 3 | 3 | 11 | 11 | 12
         Avenir Club         | 9 | 3 | 3 | 3 | 10 | 12 | 12
-        Asim Club           | 9 | 4 | 0 | 5 | 15 | 16 | 12
+        Asim Club           | 10 | 5 | 0 | 5 | 17 | 16 | 15
         Kaz Club            | 9 | 2 | 5 | 2 | 10 | 12 | 11
         US Selea            | 9 | 3 | 2 | 4 | 9  | 14 | 11
         JACM                | 9 | 2 | 4 | 3 | 13 | 12 | 10
         Dynamo Club Chamlé  | 9 | 3 | 1 | 5 | 6  | 12 | 10
-        Twamaya Club        | 9 | 3 | 1 | 5 | 9  | 14 | 10
+        Twamaya Club        | 10 | 3 | 1 | 6 | 9  | 16 | 10
         FC Mlaouni          | 9 | 2 | 1 | 6 | 6  | 14 | 7
         FC Mdjoiezi         | 9 | 0 | 3 | 6 | 3  | 13 | 3
         Coin Nord           | 9 | 0 | 2 | 7 | 4  | 15 | 2
       `,
       matches: `
+        11e journée | Dim. 20 déc. | Avenir Club         | - | Kaz Club            | @Stade de Chindini 15h00
+        11e journée | Dim. 20 déc. | Twamaya Club        | - | Asim Club           | @Stade de Mvouni 15h00
+        11e journée | Dim. 20 déc. | Enfants des Comores | - | FC Mvoumbari        | @Stade de Moindzaza 15h00
+        11e journée | Dim. 20 déc. | Coin Nord           | - | Mlaouni Club        | @Stade de Mitsamiouli 15h00
+        11e journée | Dim. 20 déc. | AJSD Club           | - | Alizé Fort          | @Stade de Gnambeni 15h00
+        11e journée | Dim. 20 déc. | JACM                | - | Dynamo Club Chamlé  | @Stade de Mitsoudjé 15h00
+        11e journée | Dim. 20 déc. | US Selea            | - | Ngaya Club          | @Stade de Nioumadzaha 15h00
+        11e journée | Dim. 20 déc. | US Mbeni            | - | Petit Harlem        | @Stade de Mbeni 15h00
+        10e journée | Mer. 16 déc. | Asim Club          | - | FC Mtsamdou         | @Stade de Salimani 15h00
+        10e journée | Jeu. 17 déc. | Kaz Club           | - | AJSD Club           | @Stade de Nioumadzaha 15h00
+        10e journée | Jeu. 17 déc. | Petit Harlem       | - | US Selea            | @Stade d'Ourovéni 15h00
+        10e journée | Jeu. 17 déc. | JACM               | - | Coin Nord           | @Stade de Mitsoudjé 15h00
+        10e journée | Jeu. 17 déc. | FC Mvoumbari       | - | Twamaya Club        | @Stade de Foumbouni 15h00
+        10e journée | Jeu. 17 déc. | Alizé Fort         | - | Enfants des Comores | @Stade de Salimani 15h00
+        10e journée | Jeu. 17 déc. | Ngaya Club         | - | Avenir Club         | @Stade de Moroni 15h00
+        10e journée | Jeu. 17 déc. | Mlaouni Club       | - | US Mbeni            | @Stade d'Itsinkoudi 15h00
         9e journée | Dim. 13 déc. | US Selea            | 1-0 | FC Mlaouni          | @Nioumadzaha 15h00
         9e journée | Dim. 13 déc. | Avenir Club         | 0-0 | Petit Harlem        | @Chindini 15h00
         9e journée | Dim. 13 déc. | Twamaya Club        | 1-0 | Alizé Fort          | @Mvouni 15h00
@@ -217,14 +239,6 @@ export const LEAGUES: Record<Island, Division[]> = {
         9e journée | Dim. 13 déc. | FC Mtsamdou         | 1-1 | FC Mvoumbari        | @Mtsamdou 15h00
         9e journée | Dim. 13 déc. | FC Mdjoiezi         | 0-3 | Asim Club           | @Nioumadzaha 15h00
         9e journée | Dim. 13 déc. | US Mbeni            | 3-1 | JACM                | @Mbeni 15h00
-        10e journée | Mer. 16 déc. | Asim Club          | - | FC Mtsamdou         | @Stade de Salimani 15h00
-        10e journée | Jeu. 17 déc. | Kaz Club           | - | AJSD Club           | @Stade de Nioumadzaha 15h00
-        10e journée | Jeu. 17 déc. | Petit Harlem       | - | US Selea            | @Stade d'Ourovéni 15h00
-        10e journée | Jeu. 17 déc. | JACM               | - | Coin Nord           | @Stade de Mitsoudjé 15h00
-        10e journée | Jeu. 17 déc. | FC Mvoumbari       | - | Twamaya Club        | @Stade de Foumbouni 15h00
-        10e journée | Jeu. 17 déc. | Alizé Fort         | - | Enfants des Comores | @Stade de Salimani 15h00
-        10e journée | Jeu. 17 déc. | Ngaya Club         | - | Avenir Club         | @Stade de Moroni 15h00
-        10e journée | Jeu. 17 déc. | Mlaouni Club       | - | US Mbeni            | @Stade d'Itsinkoudi 15h00
         8e journée | Dim. 06 déc. | Kaz Club            | - | Twamaya Club        | @Nioumadzaha 15h00
         8e journée | Dim. 06 déc. | Coin Nord           | - | US Mbeni            | @Mitsamiouli 15h00
         8e journée | Dim. 06 déc. | Petit Harlem        | - | AJSD Club           | @Ourovéni 15h00
@@ -438,21 +452,24 @@ export const LEAGUES: Record<Island, Division[]> = {
     },
     {
       label: "Division 2",
-      phase: "Classement J8",
-      updated: "13 décembre 2026",
+      phase: "Classement J9",
+      updated: "20 décembre 2026",
       table: `
-        FC Itsamia       | 8 | 5 | 1 | 2 | 14 | 7  | 16
-        11 Rockets       | 8 | 5 | 1 | 2 | 19 | 5  | 16
+        FC Itsamia       | 9 | 5 | 2 | 2 | 15 | 8  | 17
+        11 Rockets       | 9 | 5 | 2 | 2 | 20 | 6  | 17
         Chikabwe USH     | 6 | 4 | 0 | 2 | 8  | 5  | 12
-        Juno Club        | 7 | 3 | 2 | 2 | 15 | 8  | 11
-        Silex Club       | 7 | 3 | 2 | 2 | 6  | 5  | 11
+        Juno Club        | 8 | 3 | 3 | 2 | 16 | 9  | 12
+        Silex Club       | 8 | 3 | 3 | 2 | 7  | 6  | 12
         Wemani Espoir    | 7 | 2 | 3 | 2 | 11 | 8  | 9
         Nkangani Sport   | 8 | 2 | 3 | 3 | 5  | 11 | 9
-        Arsenal Club     | 7 | 2 | 2 | 3 | 9  | 10 | 8
+        Arsenal Club     | 8 | 2 | 3 | 3 | 10 | 11 | 9
         Onze Étoiles     | 8 | 1 | 4 | 3 | 6  | 10 | 7
-        Dynamique CM     | 8 | 1 | 0 | 7 | 5  | 29 | 3
+        Dynamique CM     | 9 | 1 | 1 | 7 | 6  | 30 | 4
       `,
       matches: `
+        9e journée | Sam. 19 déc. | Juno Club        | 1-1 | Arsenal Club        | @Stade de Hoani 15h00
+        9e journée | Sam. 19 déc. | Dynamique CM     | 1-1 | Silex Club          | @Stade de Hoani 15h00
+        9e journée | Sam. 19 déc. | FC Itsamia       | 1-1 | 11 Rockets          | @Stade de Hoani 15h00
         8e journée | Mer. 09 déc. | Silex Club       | - | Wemani Espoir   | @Stade de Hoani 15h00
         8e journée | Mer. 09 déc. | Nkangani Sport   | 1-1 | FC Itsamia       | @Stade de Hoani 15h00
         8e journée | Mer. 09 déc. | Juno Club        | 1-0 | Dynamique CM    | @Stade de Hoani 15h00

@@ -12,6 +12,7 @@ import "./editorial.css";
 import Header from "./Header";
 import MobileHeader from "./MobileHeader";
 import Footer from "./Footer";
+import AuthProvider from "./AuthProvider";
 
 // Navigation, menus, catégories et infos secondaires
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -67,18 +68,20 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body className={`${fonts} font-sans antialiased`}>
-        {/* Desktop : en-tête classique (masqué sur mobile par mobile.css) */}
-        <div className="only-desktop">
-          <Header />
-        </div>
+        <AuthProvider>
+          {/* Desktop : en-tête classique (masqué sur mobile par mobile.css) */}
+          <div className="only-desktop">
+            <Header />
+          </div>
 
-        {/* Mobile : en-tête compact style Le Parisien (masqué sur desktop) */}
-        <div className="only-mobile">
-          <MobileHeader />
-        </div>
+          {/* Mobile : en-tête compact style Le Parisien (masqué sur desktop) */}
+          <div className="only-mobile">
+            <MobileHeader />
+          </div>
 
-        {children}
-        <Footer />
+          {children}
+          <Footer />
+        </AuthProvider>
       </body>
     </html>
   );

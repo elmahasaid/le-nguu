@@ -17,11 +17,12 @@ export async function downloadCardPng(card: HTMLElement, fileName: string) {
 
   const stage = document.createElement("div");
   stage.style.cssText =
-    "position:absolute;left:-100000px;top:0;width:max-content;min-width:760px;pointer-events:none;";
+    "position:absolute;left:-100000px;top:0;width:max-content;min-width:620px;pointer-events:none;";
 
   const clone = card.cloneNode(true) as HTMLElement;
   clone.style.maxWidth = "none";
   clone.style.overflow = "visible";
+  clone.classList.add("fb-capture"); // mise en page compacte pour l'image (voir football.css)
 
   // le bouton n'apparaît pas sur l'image
   clone.querySelectorAll("[data-no-capture]").forEach((el) => el.remove());
@@ -42,6 +43,21 @@ export async function downloadCardPng(card: HTMLElement, fileName: string) {
   stage.appendChild(clone);
   host.appendChild(stage);
 
+  // Feuilles de style d'autres sites (ex. la connexion Google) : le navigateur interdit
+  // d'en lire les règles, ce qui fait échouer la capture. On les désactive le temps de
+  // la capture, puis on les remet.
+  const etrangeres: CSSStyleSheet[] = [];
+  for (const sheet of Array.from(document.styleSheets)) {
+    try {
+      void sheet.cssRules;
+    } catch {
+      if (!sheet.disabled) {
+        sheet.disabled = true;
+        etrangeres.push(sheet);
+      }
+    }
+  }
+
   try {
     if (document.fonts) await document.fonts.ready;
 
@@ -61,6 +77,9 @@ export async function downloadCardPng(card: HTMLElement, fileName: string) {
     link.href = dataUrl;
     link.click();
   } finally {
+    etrangeres.forEach((s) => {
+      s.disabled = false;
+    });
     stage.remove();
   }
 }

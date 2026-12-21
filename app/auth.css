@@ -1,0 +1,64 @@
+/* app/auth.css : fenêtre de connexion */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.55);
+}
+.auth-modal {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 32px 26px 24px;
+  background: #fff;
+  border-radius: 10px;
+  border-top: 5px solid var(--green, #103f31);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  color: #1a1a1a;
+}
+.auth-modal h2 {
+  margin: 0 0 12px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+}
+.auth-modal p { margin: 0 0 16px; font-size: 16px; line-height: 1.4; color: #555; }
+.auth-modal .auth-alert { color: #103f31; font-weight: 700; }
+.auth-modal .auth-error { color: #b42318; font-size: 14px; }
+.auth-x {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  font-size: 28px;
+  line-height: 1;
+  color: #666;
+  cursor: pointer;
+}
+.auth-x:hover { color: #000; }
+.auth-google { display: flex; justify-content: center; min-height: 44px; margin-bottom: 14px; }
+.auth-skip {
+  border: 0;
+  background: none;
+  font-size: 14px;
+  color: #666;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.auth-link {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+}

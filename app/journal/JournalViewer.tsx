@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useAuth } from "../AuthProvider";
 
 const champ = { padding: "10px", borderRadius: "6px", border: "1px solid #ccc", display: "block", width: "100%" };
 const bouton = { background: "#103F31", color: "#fff", padding: "12px", border: 0, borderRadius: "6px", fontWeight: "bold" as const, cursor: "pointer" };
 
 export default function JournalViewer() {
+  const { requireLogin, openLogin } = useAuth();
   const [debut, setDebut] = useState("");
   const [fin, setFin] = useState("");
   const [attente, setAttente] = useState(false);
@@ -13,10 +15,16 @@ export default function JournalViewer() {
   const bloque = !debut || !fin || attente;
 
   const telecharger = async (type: "lecture" | "impression") => {
+    // Pas connecté : on ouvre la fenêtre de connexion au lieu de télécharger
+    if (!requireLogin("Connectez-vous pour télécharger le journal en PDF.")) return;
     setAttente(true);
     setMessage("Fabrication du journal...");
     try {
       const r = await fetch(`/api/journal?debut=${debut}&fin=${fin}&type=${type}`);
+      if (r.status === 401) {
+        setMessage("");
+        return openLogin("Votre connexion a expiré. Reconnectez-vous pour télécharger.");
+      }
       if (!r.ok) return setMessage(await r.text());
       const lien = document.createElement("a");
       lien.href = URL.createObjectURL(await r.blob());

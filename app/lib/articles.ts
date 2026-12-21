@@ -22,6 +22,9 @@ export interface Article {
   date: string; // "2026-11-13" ou "2026-11-13T06:00"
   dateLabel: string; // "Le 13 novembre 2026 à 06h00"
   image: string;
+  imageFocus?: string; // point à garder visible sur PC, ex. "50% 20%"
+  imageFocusMobile?: string; // idem sur téléphone
+  imageFit?: "cover" | "contain"; // "contain" = photo entière, sans coupe
   legende?: string;
   credit?: string;
   une: boolean;
@@ -61,6 +64,40 @@ export function formatDateLabel(iso: string): string {
 const str = (v: unknown) =>
   typeof v === "string" && v.trim() ? v.trim() : undefined;
 
+/**
+ * Dossier des photos d'articles : public/articles/  (comme public/clubs/ pour les logos).
+ *  - image: "diomaye.jpg"            -> /articles/diomaye.jpg
+ *  - image: "/articles/diomaye.jpg"  -> inchangé
+ *  - image: "/logo.png" ou "https://…" -> inchangé (anciens articles, liens externes)
+ *  - pas de champ image              -> cherche public/articles/<nom-du-fichier-md>.jpg|jpeg|png|webp
+ */
+const IMG_DIR = path.join(process.cwd(), "public", "articles");
+
+function resolveImage(image: string | undefined, slug: string): string | undefined {
+  if (image) {
+    // lien externe : inchangé
+    if (/^(https?:\/\/|data:)/i.test(image)) return image;
+    // "/tiktok-canarie.png" : si la photo n'est plus dans public/, on la cherche dans public/articles/
+    if (image.startsWith("/")) {
+      if (image.startsWith("/articles/") || fs.existsSync(path.join(process.cwd(), "public", image))) return image;
+      const nom = path.basename(image);
+      return fs.existsSync(path.join(IMG_DIR, nom)) ? `/articles/${nom}` : image;
+    }
+    // "tiktok-canarie.png" : nom seul -> public/articles/
+    return `/articles/${image}`;
+  }
+  for (const ext of ["jpg", "jpeg", "png", "webp"]) {
+    if (fs.existsSync(path.join(IMG_DIR, `${slug}.${ext}`))) return `/articles/${slug}.${ext}`;
+  }
+  return undefined;
+}
+
+/** Cadrage de photo : "50% 20%", "top", "center bottom"… (caractères simples uniquement). */
+const focus = (v: unknown) => {
+  const s = str(v);
+  return s && /^[a-z0-9%.\s-]{1,30}$/i.test(s) ? s : undefined;
+};
+
 function loadFile(file: string): Article | null {
   const raw = fs.readFileSync(path.join(DIR, file), "utf8");
   const { data, content } = matter(raw);
@@ -71,12 +108,12 @@ function loadFile(file: string): Article | null {
   const titre = str(data.titre);
   const chapeau = str(data.chapeau);
   const rubriqueName = str(data.rubrique);
-  const image = str(data.image);
+  const image = resolveImage(str(data.image), slug);
   const missing = [
     !titre && "titre",
     !chapeau && "chapeau",
     !rubriqueName && "rubrique",
-    !image && "image",
+    !image && "image (ou fichier public/articles/" + slug + ".jpg)",
   ].filter(Boolean);
   if (missing.length) {
     console.warn(`[articles] "${file}" ignoré : il manque ${missing.join(", ")}.`);
@@ -106,6 +143,9 @@ function loadFile(file: string): Article | null {
     date,
     dateLabel: formatDateLabel(date),
     image: image!,
+    imageFocus: focus(data.imageFocus),
+    imageFocusMobile: focus(data.imageFocusMobile),
+    imageFit: str(data.imageFit) === "contain" ? "contain" : undefined,
     legende: str(data.legende),
     credit: str(data.credit),
     une: data.une === true,

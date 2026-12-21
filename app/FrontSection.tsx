@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { Article } from "./lib/articles";
+import { imageFocusProps } from "./lib/imageFocus";
+import "./focus.css";
 
 /** Coupe un texte à environ `max` caractères, sans casser un mot. */
 function excerpt(text: string, max = 230) {
@@ -35,13 +37,13 @@ export default function FrontSection({ articles }: { articles: Article[] }) {
         <img
           src={hero.image}
           alt={hero.titre}
+          {...imageFocusProps(hero)}
           style={{
+            ...imageFocusProps(hero).style,
             position: "absolute",
             height: "100%",
             width: "100%",
             inset: 0,
-            objectFit: "cover",
-            objectPosition: "center center",
           }}
         />
 
@@ -75,18 +77,25 @@ export default function FrontSection({ articles }: { articles: Article[] }) {
       ========================= */}
       {others.length > 0 && (
         <div className="news-grid" data-count={others.length}>
-          {others.map((a) => (
-            <Link key={a.slug} href={`/${a.rubriqueSlug}/${a.slug}`} className="news-card">
-              <div className={`news-img${a.image === "/logo.png" ? " logo" : ""}`}>
-                <img src={a.image} alt={a.titre} />
-                <span className="news-tag">{a.categorie}</span>
-              </div>
-              <div className="news-txt">
-                <h3>{a.titre}</h3>
-                <span className="news-more">Lire l'article →</span>
-              </div>
-            </Link>
-          ))}
+          {others.map((a) => {
+            const isLogo = a.image === "/logo.png";
+            return (
+              <Link key={a.slug} href={`/${a.rubriqueSlug}/${a.slug}`} className="news-card">
+                <div className={`news-img${isLogo ? " logo" : ""}`}>
+                  {isLogo ? (
+                    <img src={a.image} alt={a.titre} />
+                  ) : (
+                    <img src={a.image} alt={a.titre} {...imageFocusProps(a)} />
+                  )}
+                  <span className="news-tag">{a.categorie}</span>
+                </div>
+                <div className="news-txt">
+                  <h3>{a.titre}</h3>
+                  <span className="news-more">Lire l'article →</span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       )}
     </section>

@@ -6,6 +6,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RUBRIQUES, findRubriqueBySlug } from "../lib/rubriques";
 import { getArticlesByRubrique } from "../lib/articles";
+import { imageFocusProps } from "../lib/imageFocus";
+import "../focus.css";
 
 type Params = { rubrique: string };
 
@@ -55,31 +57,33 @@ export default async function RubriquePage({
           </p>
         ) : (
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}>
-            {articles.map((a) => (
-              <Link key={a.slug} href={`/${a.rubriqueSlug}/${a.slug}`} className="card">
-                <div className="im" style={{ height: "200px", position: "relative" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={a.image}
-                    alt={a.titre}
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
-                  <span className="tag" style={{ position: "absolute", bottom: "10px", left: "10px", zIndex: 10 }}>
-                    {a.categorie}
-                  </span>
-                </div>
-                <div className="b">
-                  <h3>{a.titre}</h3>
-                  <span className="more">Lire l'article →</span>
-                </div>
-              </Link>
-            ))}
+            {articles.map((a) => {
+              const focus = imageFocusProps(a);
+              return (
+                <Link key={a.slug} href={`/${a.rubriqueSlug}/${a.slug}`} className="card">
+                  <div className="im rub-im" style={{ height: "200px", position: "relative" }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={a.image}
+                      alt={a.titre}
+                      {...focus}
+                      style={{
+                        ...focus.style,
+                        position: "absolute",
+                        inset: 0,
+                        width: "100%",
+                        height: "100%",
+                      }}
+                    />
+                    <span className="rub-tag">{a.categorie}</span>
+                  </div>
+                  <div className="b">
+                    <h3>{a.titre}</h3>
+                    <span className="more">Lire l'article →</span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         )}
       </div>

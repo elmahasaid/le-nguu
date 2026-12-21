@@ -23,6 +23,7 @@ import {
 } from "./parse";
 import Round from "../Round";
 import { downloadCardPng } from "../downloadCard";
+import { useAuth } from "../AuthProvider";
 
 type Section = "championnat" | "coupes";
 type ChampScope = "national" | Island;
@@ -105,6 +106,7 @@ export function StandingsCard({
   updated?: string;
   logo?: string; // logo de la ligue, affiché à gauche du titre
 }) {
+  const { requireLogin } = useAuth();
   const rows = useMemo(() => {
     const r = parseStandings(text);
     return autoSort ? sortStandings(r) : r;
@@ -117,6 +119,7 @@ export function StandingsCard({
   const handleDownload = async () => {
     const node = cardRef.current;
     if (!node || saving) return;
+    if (!requireLogin("Connectez-vous pour télécharger le classement.")) return;
     setSaving(true);
 
     try {

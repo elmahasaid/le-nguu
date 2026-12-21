@@ -1,4 +1,6 @@
 // app/Footer.tsx
+import FooterAuthLink from "./FooterAuthLink";
+
 export default function Footer() {
   return (
     <footer className="site-footer">
@@ -51,10 +53,7 @@ export default function Footer() {
               <a href="#">📂 Archives du Nguu</a>
             </li>
             <li>
-              <a href="#">🔑 S'abonner / Se désabonner</a>
-            </li>
-            <li>
-              <a href="#">👤 Se connecter</a>
+              <FooterAuthLink />
             </li>
             <li>
               <a href="/journal">📰 Télécharger le Journal en PDF </a>

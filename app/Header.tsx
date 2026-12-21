@@ -3,9 +3,11 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useAuth } from "./AuthProvider";
 
 export default function Header() {
   const [activeTab, setActiveTab] = useState("À la Une");
+  const { user, ready, openLogin, logout } = useAuth();
 
   const menuItems = [
     { name: "À la Une", href: "/" },
@@ -37,6 +39,32 @@ export default function Header() {
               />
             </form>
 
+            {/* BOUTON SE CONNECTER / SE DÉCONNECTER */}
+            {ready && (
+              <button
+                type="button"
+                onClick={() => (user ? logout() : openLogin())}
+                title={user?.email}
+                style={{
+                  backgroundColor: "transparent",
+                  color: "white",
+                  border: "1.5px solid rgba(255,255,255,0.85)",
+                  padding: "5px 14px",
+                  borderRadius: "4px",
+                  fontSize: "12px",
+                  fontWeight: "bold",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "6px",
+                  marginLeft: "15px",
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                👤 {user ? `${user.name.split(" ")[0]} · Se déconnecter` : "Se connecter"}
+              </button>
+            )}
+
             {/* BOUTON TÉLÉCHARGER LE JOURNAL */}
             <Link 
               href="/journal" 
@@ -51,7 +79,8 @@ export default function Header() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "6px",
-                marginLeft: "15px"
+                marginLeft: "12px",
+                whiteSpace: "nowrap",
               }}
             >
               📰 Télécharger le Journal en PDF

@@ -1,0 +1,81 @@
+/* app/focus.css — régulateur des photos (PC et mobile) */
+
+.focus-img,
+.front .hero img.focus-img,
+.front .news-img img.focus-img,
+.card .im img.focus-img {
+  object-fit: cover;
+  object-position: var(--focus, 50% 22%);
+}
+
+/* imageFit: "contain" → la photo entière, sans coupe, sur fond crème */
+.focus-img[data-fit="contain"],
+.front .hero img.focus-img[data-fit="contain"],
+.front .news-img img.focus-img[data-fit="contain"],
+.card .im img.focus-img[data-fit="contain"] {
+  object-fit: contain;
+  background: #f3f1eb;
+}
+
+/* Téléphone : cadrage propre au mobile (imageFocusMobile) */
+@media (max-width: 768px) {
+  .focus-img,
+  .front .hero img.focus-img,
+  .front .news-img img.focus-img,
+  .card .im img.focus-img {
+    object-position: var(--focus-m, var(--focus, 50% 22%));
+  }
+}
+
+/* ---------------------------------------------------------
+   Pages de rubrique (Société, Monde / Afrique…)
+   --------------------------------------------------------- */
+
+/* PC : cadre photo moins « bandeau », donc moins de coupe (la hauteur reste plafonnée) */
+@media (min-width: 769px) {
+  .card .im.rub-im {
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+    max-height: 430px;
+  }
+}
+
+/* Étiquette de rubrique : cadre vert, texte blanc, en bas à gauche de la photo */
+.rub-tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 6px 10px;
+  background: var(--green2, #1f8a3c);
+  color: #fff;
+  font: 600 11px/1 var(--font-inter), system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+@media (max-width: 768px) {
+  .rub-tag { font-size: 9px; padding: 3px 6px; }
+}
+
+/* ---------------------------------------------------------
+   Page Culture & Sport : cartes « dossiers » (logo ou emoji sur fond vert)
+   --------------------------------------------------------- */
+.dossier-logo { height: 100px; width: auto; max-width: 70%; object-fit: contain; }
+.dossier-emoji { font-size: 80px; line-height: 1; }
+.dossier-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #e63946;
+  color: #fff;
+  font: 700 11px/1.2 var(--font-inter), system-ui, sans-serif;
+  text-transform: uppercase;
+}
+@media (max-width: 768px) {
+  .dossier-logo { height: 56px; }
+  .dossier-emoji { font-size: 44px; }
+  .dossier-badge { top: 4px; right: 4px; font-size: 8px; padding: 2px 5px; }
+}

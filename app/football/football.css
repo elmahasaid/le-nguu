@@ -580,3 +580,37 @@
     margin-top: 4px;
   }
 }
+
+
+/* =========================================
+   IMAGE TÉLÉCHARGÉE DU CLASSEMENT (classe ajoutée par downloadCard.ts)
+   Version compacte : logos, marges et textes plus petits → image plus élégante.
+   Pour agrandir ou réduire, changez surtout les valeurs « width » des logos
+   et le « min-width » de .fb-card.fb-capture.
+========================================= */
+.fb-card.fb-capture {
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+.fb-card.fb-capture .fb-card-head { padding: 14px 18px 12px; }
+.fb-card.fb-capture .fb-card-id { gap: 12px; }
+.fb-card.fb-capture .fb-league-logo { width: 52px; height: 52px; }
+.fb-card.fb-capture .fb-card-kicker { font-size: 11px; letter-spacing: .12em; }
+.fb-card.fb-capture .fb-card-head h3 { font-size: 24px; }
+.fb-card.fb-capture .fb-card-head em { font-size: 13px; padding: 4px 14px; }
+
+.fb-card.fb-capture .fb-table { font-size: 15px; }
+.fb-card.fb-capture .fb-table th { font-size: 12px; padding: 8px 4px; }
+.fb-card.fb-capture .fb-table td { padding: 4px; }
+.fb-card.fb-capture .fb-table .fb-pos { width: 34px; }
+.fb-card.fb-capture .fb-table .fb-logo-cell { width: 46px; padding: 3px 4px; }
+.fb-card.fb-capture .fb-table .fb-club { min-width: 0; line-height: 1.15; }
+.fb-card.fb-capture .fb-table .fb-pts,
+.fb-card.fb-capture .fb-table th.fb-pts { font-size: 16px; }
+.fb-card.fb-capture .fb-logo,
+.fb-card.fb-capture .fb-logo-fallback { width: 34px; height: 34px; font-size: 12px; }
+
+.fb-card.fb-capture .fb-card-foot { padding: 10px 14px; font-size: 12px; }
+.fb-card.fb-capture .fb-late { font-size: 10px; margin-right: 3px; }

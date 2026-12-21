@@ -15,12 +15,14 @@
     "gray-matter": "^4.0.3",
     "html-to-image": "^1.11.13",
     "html2canvas-pro": "^2.5.0",
+    "jose": "^6.3.1",
     "jspdf": "^4.2.1",
     "marked": "^18.4.2",
     "next": "16.4.6",
     "playwright-core": "^1.63.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
