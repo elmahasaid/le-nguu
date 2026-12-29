@@ -127,18 +127,20 @@ export default function Header() {
           style={{ position: "relative", zIndex: 1 }}
         >
           <div className="logo-container">
-            <Image
-              src="/logo.png"
-              alt="Le Nguu"
-              width={120}
-              height={120}
-              style={{
-                objectFit: "contain",
-                width: "120px",
-                height: "120px",
-              }}
-              priority
-            />
+            <Link href="/" aria-label="Retour à la Une">
+              <Image
+                src="/logo.png"
+                alt="Le Nguu"
+                width={120}
+                height={120}
+                style={{
+                  objectFit: "contain",
+                  width: "120px",
+                  height: "120px",
+                }}
+                priority
+              />
+            </Link>
           </div>
 
           <div className="brand">

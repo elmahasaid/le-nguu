@@ -29,24 +29,25 @@ const PAGES_FIXES = [
   },
 ];
 
-export default function RecherchePage({
+export default async function RecherchePage({
   searchParams,
 }: {
-  searchParams: { q?: string };
+  searchParams: Promise<{ q?: string }>;
 }) {
-  const query = searchParams.q || "";
-  
+  const params = await searchParams;
+  const query = (params.q || "").trim();
+  const qLower = query.toLowerCase();
+
   // Recherche dans les articles
-  const articleResults = searchArticles(query);
+  const articleResults = query ? searchArticles(query) : [];
 
   // Recherche dans les pages fixes
   const pageResults = query
     ? PAGES_FIXES.filter((page) => {
-        const q = query.toLowerCase();
         return (
-          page.titre.toLowerCase().includes(q) ||
-          page.description.toLowerCase().includes(q) ||
-          page.motsCles.some(mot => mot.toLowerCase().includes(q))
+          page.titre.toLowerCase().includes(qLower) ||
+          page.description.toLowerCase().includes(qLower) ||
+          page.motsCles.some((mot) => mot.toLowerCase().includes(qLower))
         );
       })
     : [];
@@ -55,25 +56,107 @@ export default function RecherchePage({
 
   return (
     <main style={{ padding: "40px", maxWidth: "800px", margin: "0 auto" }}>
+      <Link
+        href="/"
+        style={{
+          display: "inline-block",
+          marginBottom: "20px",
+          color: "#0f3d2e",
+          textDecoration: "none",
+          fontWeight: 600,
+        }}
+      >
+        ← Retour à la Une
+      </Link>
+
       <h1 style={{ fontSize: "2rem", marginBottom: "20px" }}>
-        Résultats de recherche pour « {query} »
+        {query ? `Résultats de recherche pour « ${query} »` : "Recherche"}
       </h1>
-      
-      {!hasResults && query ? (
-        <p style={{ fontSize: "1.1rem", color: "#666" }}>Aucun résultat trouvé pour cette recherche.</p>
-      ) : null}
+
+      {/* Champ de recherche sur la page */}
+      <form
+        action="/recherche"
+        method="get"
+        style={{
+          display: "flex",
+          gap: "10px",
+          marginBottom: "30px",
+        }}
+      >
+        <input
+          type="search"
+          name="q"
+          defaultValue={query}
+          placeholder="Rechercher un article, une page…"
+          style={{
+            flex: 1,
+            padding: "10px 14px",
+            border: "1px solid #ccc",
+            borderRadius: "6px",
+            fontSize: "1rem",
+          }}
+        />
+        <button
+          type="submit"
+          style={{
+            padding: "10px 18px",
+            backgroundColor: "#0f3d2e",
+            color: "#fff",
+            border: "none",
+            borderRadius: "6px",
+            fontWeight: 600,
+            cursor: "pointer",
+          }}
+        >
+          Rechercher
+        </button>
+      </form>
+
+      {!query && (
+        <p style={{ fontSize: "1.1rem", color: "#666" }}>
+          Tapez un mot-clé pour lancer la recherche.
+        </p>
+      )}
+
+      {query && !hasResults && (
+        <p style={{ fontSize: "1.1rem", color: "#666" }}>
+          Aucun résultat trouvé pour « {query} ».
+        </p>
+      )}
 
       {/* SECTION PAGES SPÉCIALES */}
       {pageResults.length > 0 && (
         <div style={{ marginBottom: "40px" }}>
-          <h2 style={{ fontSize: "1.2rem", textTransform: "uppercase", color: "#e8862a", borderBottom: "2px solid #e8862a", paddingBottom: "5px", marginBottom: "15px" }}>
+          <h2
+            style={{
+              fontSize: "1.2rem",
+              textTransform: "uppercase",
+              color: "#e8862a",
+              borderBottom: "2px solid #e8862a",
+              paddingBottom: "5px",
+              marginBottom: "15px",
+            }}
+          >
             Pages spéciales
           </h2>
           <ul style={{ listStyle: "none", padding: 0 }}>
             {pageResults.map((page) => (
-              <li key={page.href} style={{ marginBottom: "15px", padding: "15px", backgroundColor: "#f8f9fa", borderRadius: "8px" }}>
-                <Link href={page.href} style={{ textDecoration: "none", color: "#0f3d2e" }}>
-                  <h3 style={{ fontSize: "1.3rem", marginBottom: "5px" }}>{page.titre}</h3>
+              <li
+                key={page.href}
+                style={{
+                  marginBottom: "15px",
+                  padding: "15px",
+                  backgroundColor: "#f8f9fa",
+                  borderRadius: "8px",
+                }}
+              >
+                <Link
+                  href={page.href}
+                  style={{ textDecoration: "none", color: "#0f3d2e" }}
+                >
+                  <h3 style={{ fontSize: "1.3rem", marginBottom: "5px" }}>
+                    {page.titre}
+                  </h3>
                   <p style={{ color: "#555", margin: 0 }}>{page.description}</p>
                 </Link>
               </li>
@@ -85,18 +168,54 @@ export default function RecherchePage({
       {/* SECTION ARTICLES */}
       {articleResults.length > 0 && (
         <div>
-          <h2 style={{ fontSize: "1.2rem", textTransform: "uppercase", color: "#0f3d2e", borderBottom: "2px solid #0f3d2e", paddingBottom: "5px", marginBottom: "15px" }}>
+          <h2
+            style={{
+              fontSize: "1.2rem",
+              textTransform: "uppercase",
+              color: "#0f3d2e",
+              borderBottom: "2px solid #0f3d2e",
+              paddingBottom: "5px",
+              marginBottom: "15px",
+            }}
+          >
             Articles
           </h2>
           <ul style={{ listStyle: "none", padding: 0 }}>
-            {articleResults.map((article) => (
-              <li key={article.slug} style={{ marginBottom: "20px", borderBottom: "1px solid #eee", paddingBottom: "10px" }}>
-                <Link href={`/${article.rubriqueSlug}/${article.slug}`} style={{ textDecoration: "none", color: "#0f3d2e" }}>
-                  <h2 style={{ fontSize: "1.5rem", marginBottom: "5px" }}>{article.titre}</h2>
-                  <p style={{ color: "#555" }}>{article.chapeau}</p>
-                </Link>
-              </li>
-            ))}
+            {articleResults.map((article: any) => {
+              const rubriqueSlug =
+                article.rubriqueSlug ||
+                (article.rubrique
+                  ? article.rubrique
+                      .normalize("NFD")
+                      .replace(/[\u0300-\u036f]/g, "")
+                      .toLowerCase()
+                      .replace(/[^a-z0-9]+/g, "-")
+                      .replace(/^-+|-+$/g, "")
+                  : "article");
+
+              const href = article.href || `/${rubriqueSlug}/${article.slug}`;
+
+              return (
+                <li
+                  key={article.slug}
+                  style={{
+                    marginBottom: "20px",
+                    borderBottom: "1px solid #eee",
+                    paddingBottom: "10px",
+                  }}
+                >
+                  <Link
+                    href={href}
+                    style={{ textDecoration: "none", color: "#0f3d2e" }}
+                  >
+                    <h2 style={{ fontSize: "1.5rem", marginBottom: "5px" }}>
+                      {article.titre}
+                    </h2>
+                    <p style={{ color: "#555" }}>{article.chapeau}</p>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}
